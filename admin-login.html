@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login | Sinar Jaya Konveksi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0f3d24;
+            --gold: #FFD700;
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #f0fdf4;
+            --danger: #ff4d4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #030d08;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- ANIMATED BACKGROUND --- */
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #0d2e1e 0%, #030d08 90%);
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 1;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: #1a4a36;
+            top: -150px;
+            left: -150px;
+            opacity: 0.4;
+            animation-duration: 20s;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: #8B6914;
+            bottom: -100px;
+            right: -100px;
+            opacity: 0.25;
+            animation-duration: 16s;
+            animation-delay: -3s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: #c0392b;
+            top: 50%;
+            left: 60%;
+            opacity: 0.15;
+            animation-duration: 18s;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(40px, 50px) scale(1.15);
+            }
+        }
+
+        /* --- GRID PATTERN OVERLAY --- */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 2;
+        }
+
+        /* --- LOGIN CARD --- */
+        .login-card {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 440px;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            text-align: center;
+            animation: cardEntrance 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow:
+                0 30px 60px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Admin Badge */
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(139, 105, 20, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: badgePulse 3s infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.1);
+            }
+        }
+
+        .admin-badge i {
+            font-size: 14px;
+        }
+
+        /* Shield Icon */
+        .shield-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            animation: shieldFloat 4s ease-in-out infinite;
+        }
+
+        .shield-icon i {
+            font-size: 32px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes shieldFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 30px;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px 16px 48px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+        }
+
+        .form-input:focus~i.input-icon,
+        .form-input:focus+i.input-icon {
+            color: var(--gold);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            z-index: 5;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            font-size: 14px;
+        }
+
+        .password-toggle:hover {
+            color: var(--gold);
+        }
+
+        /* Login Button */
+        .btn-admin-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8B6914 0%, #B8860B 50%, #8B6914 100%);
+            background-size: 200% 100%;
+            color: #fff;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-admin-login:hover {
+            background-position: 100% 0;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(139, 105, 20, 0.4);
+        }
+
+        .btn-admin-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-admin-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Error Message */
+        .error-msg {
+            background: rgba(255, 77, 77, 0.15);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            color: #ff9999;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: none;
+            backdrop-filter: blur(5px);
+            text-align: left;
+        }
+
+        .error-msg i {
+            margin-right: 8px;
+        }
+
+        /* Security Note */
+        .security-note {
+            margin-top: 30px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 11px;
+        }
+
+        .security-note i {
+            color: rgba(255, 215, 0, 0.5);
+            font-size: 14px;
+        }
+
+        /* Back Button */
+        .btn-back {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            color: var(--gold);
+            transform: translateX(-5px);
+        }
+
+        /* SUCCESS MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .success-card {
+            background: linear-gradient(135deg, #0d2e1e, #1a4a36);
+            padding: 45px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .modal-overlay.active .success-card {
+            transform: scale(1);
+        }
+
+        .checkmark-circle {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, #8B6914, #FFD700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            color: #0d2e1e;
+            font-size: 38px;
+            box-shadow: 0 15px 30px rgba(139, 105, 20, 0.5);
+            animation: popCheck 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popCheck {
+            0% {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .success-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Loading dots animation */
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0% {
+                content: '';
+            }
+
+            25% {
+                content: '.';
+            }
+
+            50% {
+                content: '..';
+            }
+
+            75% {
+                content: '...';
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            50% {
+                transform: translateX(10px);
+            }
+
+            75% {
+                transform: translateX(-10px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 40px 28px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+    <div class="grid-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <a href="index.html" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+    </a>
+
+    <!-- Login Card -->
+    <div class="login-card" id="loginCard">
+        <div class="admin-badge">
+            <i class="fas fa-shield-alt"></i>
+            Area Admin
+        </div>
+
+        <div class="shield-icon">
+            <i class="fas fa-user-shield"></i>
+        </div>
+
+        <h1>Admin Panel</h1>
+        <p class="subtitle">Masuk untuk mengelola Sinar Jaya Konveksi</p>
+
+        <div id="errorBox" class="error-msg"></div>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label class="form-label">Email Admin</label>
+                <div class="input-wrapper">
+                    <input type="email" id="adminEmail" class="form-input" required placeholder="Masukkan email admin"
+                        autocomplete="email">
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Kata Sandi</label>
+                <div class="input-wrapper">
+                    <input type="password" id="adminPassword" class="form-input" required
+                        placeholder="Masukkan kata sandi" autocomplete="current-password">
+                    <i class="fas fa-lock input-icon"></i>
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-admin-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> &nbsp; Masuk Admin
+            </button>
+        </form>
+
+        <div class="security-note">
+            <i class="fas fa-lock"></i>
+            <span>Halaman ini hanya untuk admin yang berwenang. Semua aktivitas tercatat.</span>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay">
+        <div class="success-card">
+            <div class="checkmark-circle">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="success-title">Login Berhasil!</h3>
+            <p class="success-desc" id="welcomeText">Selamat Datang, Admin</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('adminPassword');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        // Admin Login Form
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = document.getElementById('loginBtn');
+            const errorBox = document.getElementById('errorBox');
+            const successModal = document.getElementById('successModal');
+            const welcomeText = document.getElementById('welcomeText');
+
+            // UI Loading
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> &nbsp; Memverifikasi...';
+            btn.disabled = true;
+            errorBox.style.display = 'none';
+
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.status === 'success') {
+                    // Simpan token admin
+                    localStorage.setItem('sinarJayaAdminToken', data.token);
+                    localStorage.setItem('sinarJayaAdmin', JSON.stringify(data.admin));
+
+                    // Show success modal
+                    btn.innerHTML = '<i class="fas fa-check"></i> &nbsp; Berhasil!';
+                    welcomeText.innerHTML = `Selamat Datang, <b>${data.admin.name}</b><br>Mengalihkan ke Dashboard...`;
+                    successModal.classList.add('active');
+
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1800);
+                } else {
+                    throw new Error(data.message || 'Email atau password salah');
+                }
+            } catch (err) {
+                errorBox.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${err.message}`;
+                errorBox.style.display = 'block';
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+
+                // Shake animation
+                const card = document.getElementById('loginCard');
+                card.style.animation = 'none';
+                card.offsetHeight;
+                card.style.animation = 'shake 0.5s';
+            }
+        });
+
+        // Cek jika sudah login admin -> redirect
+        const existingToken = localStorage.getItem('sinarJayaAdminToken');
+        if (existingToken) {
+            fetch('/api/admin/verify', {
+                headers: { 'Authorization': existingToken }
+            }).then(res => {
+                if (res.ok) window.location.href = 'admin.html';
+            }).catch(() => { });
+        }
+    </script>
+</body>
+
+</html>

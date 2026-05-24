@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detail Produk - Sinar Jaya Konveksi">
+    <title>Detail Produk | Sinar Jaya Konveksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=103">
+    <link rel="stylesheet" href="css/fluid_design.css?v=103">
+    <link rel="stylesheet" href="css/header-clean.css?v=121">
+    <link rel="stylesheet" href="css/product-detail.css?v=104">
+    <link rel="stylesheet" href="css/footer.css?v=124">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Logo Sinar Jaya Konveksi"
+                    style="height: 40px; width: auto; border-radius: 8px; margin-right: 12px;">
+                <span>Sinar Jaya Konveksi</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Katalog</a></li>
+                <li class="dropdown-item">
+                    <a href="#" class="nav-link dropdown-toggle">Detail Produk <i
+                            class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="spesifikasi-bahan.html">Spesifikasi Bahan</a></li>
+                        <li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>
+                        <li><a href="galeri-detail.html">Galeri Detail</a></li>
+                    </ul>
+                </li>
+                <li><a href="cara-pesan.html" class="nav-link">Cara Pesan</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="tel:+6289682527190" class="btn-call-us"><i class="fas fa-phone"></i> Telepon</a>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Beranda</a>
+                <span>/</span>
+                <a href="products.html">Katalog</a>
+                <span>/</span>
+                <span id="breadcrumbCategory">Kategori</span>
+                <span>/</span>
+                <span id="breadcrumbProduct" class="current">Nama Produk</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="product-detail-grid">
+                <!-- Left: Image Gallery -->
+                <div class="product-gallery">
+                    <div class="product-badge-container">
+                        <span class="badge badge-bestseller" id="badgeBestseller"><i class="fas fa-fire"></i> Best
+                            Seller</span>
+                        <span class="badge badge-ready" id="badgeReady"><i class="fas fa-check"></i> Ready Stock</span>
+                        <span class="badge badge-custom" id="badgeCustom"><i class="fas fa-palette"></i> Custom</span>
+                    </div>
+                    <div class="main-image-container">
+                        <img src="" alt="Product Image" id="mainImage" class="main-image">
+                        <button class="zoom-btn" id="zoomBtn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                    <div class="thumbnail-gallery" id="thumbnailGallery">
+                        <!-- Thumbnails loaded via JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Product Info -->
+                <div class="product-info-detail">
+                    <span class="product-category-tag" id="productCategory">Kategori</span>
+                    <h1 class="product-title-detail" id="productTitle">Nama Produk</h1>
+
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(24 Ulasan)</span>
+                    </div>
+
+                    <div class="product-price-detail">
+                        <span class="price-current" id="productPrice">Rp 0</span>
+                        <span class="price-note">/ pcs (Harga bisa berubah sesuai spesifikasi)</span>
+                    </div>
+
+                    <p class="product-description-short" id="productDescription">
+                        Deskripsi singkat produk akan muncul di sini.
+                    </p>
+
+                    <div class="product-meta-info">
+                        <div class="meta-item">
+                            <i class="fas fa-layer-group"></i>
+                            <span><strong>Bahan:</strong> <span id="productMaterial">-</span></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Estimasi:</strong> 3-7 hari kerja</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-box"></i>
+                            <span><strong>Min. Order:</strong> 1 pcs</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label>Pilih Ukuran</label>
+                            <div class="size-options" id="sizeOptions">
+                                <!-- Loaded via JS -->
+                            </div>
+                        </div>
+
+
+                        <div class="option-group">
+                            <label>Jumlah</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn" id="qtyMinus">-</button>
+                                <input type="number" value="1" min="1" id="quantityInput">
+                                <button class="qty-btn" id="qtyPlus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" id="addToCartBtn">
+                            <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+                        </button>
+                        <button class="btn btn-whatsapp btn-large" id="orderNowBtn">
+                            <i class="fab fa-whatsapp"></i> Konsultasikan
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="trust-badges">
+                        <div class="trust-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Kualitas Terjamin</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Pengiriman Aman</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-headset"></i>
+                            <span>Support 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Deskripsi Lengkap</button>
+                    <button class="tab-btn" data-tab="material">Detail Bahan</button>
+                    <button class="tab-btn" data-tab="sizing">Panduan Ukuran</button>
+                    <button class="tab-btn" data-tab="reviews">Ulasan Pelanggan</button>
+                </div>
+                <div class="tabs-content">
+                    <div class="tab-pane active" id="tab-description">
+                        <h3>Deskripsi Produk</h3>
+                        <p id="fullDescription">Deskripsi lengkap produk akan ditampilkan di sini.</p>
+                    </div>
+                    <div class="tab-pane" id="tab-material">
+                        <h3>Informasi Bahan</h3>
+                        <ul>
+                            <li><strong>Bahan Utama:</strong> <span id="materialDetail">-</span></li>
+                            <li><strong>Ketebalan:</strong> Sedang, cocok untuk berbagai cuaca</li>
+                            <li><strong>Sifat:</strong> Adem, menyerap keringat</li>
+                            <li><strong>Perawatan:</strong> Cuci dengan air dingin, jangan gunakan pemutih</li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane" id="tab-sizing">
+                        <h3>Panduan Ukuran</h3>
+                        <table class="size-guide-table">
+                            <thead>
+                                <tr>
+                                    <th>Ukuran</th>
+                                    <th>Lingkar Dada</th>
+                                    <th>Panjang</th>
+                                    <th>Lebar Bahu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>S</td>
+                                    <td>96 cm</td>
+                                    <td>68 cm</td>
+                                    <td>42 cm</td>
+                                </tr>
+                                <tr>
+                                    <td>M</td>
+                                    <td>100 cm</td>
+                                    <td>70 cm</td>
+                                    <td>44 cm</td>
+                                </tr>
+                                <tr>
+                                    <td>L</td>
+                                    <td>104 cm</td>
+                                    <td>72 cm</td>
+                                    <td>46 cm</td>
+                                </tr>
+                                <tr>
+                                    <td>XL</td>
+                                    <td>110 cm</td>
+                                    <td>74 cm</td>
+                                    <td>48 cm</td>
+                                </tr>
+                                <tr>
+                                    <td>XXL</td>
+                                    <td>116 cm</td>
+                                    <td>76 cm</td>
+                                    <td>50 cm</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tab-pane" id="tab-reviews">
+                        <h3>Ulasan Pelanggan</h3>
+                        <div class="reviews-summary">
+                            <div class="rating-big">4.5</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>Berdasarkan 24 ulasan</span>
+                            </div>
+                        </div>
+                        <div class="reviews-list">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <strong>Ahmad S.</strong>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                            class="fas fa-star"></i></div>
+                                </div>
+                                <p>"Kualitas jahitan sangat rapi, bahan adem. Pengiriman cepat. Recommended!"</p>
+                                <span class="review-date">2 minggu lalu</span>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <strong>Fatimah R.</strong>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                            class="fas fa-star-half-alt"></i></div>
+                                </div>
+                                <p>"Sesuai ekspektasi, ukuran pas. Akan repeat order lagi InsyaAllah."</p>
+                                <span class="review-date">1 bulan lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>Produk Serupa</h2>
+                <div class="related-grid" id="relatedProducts">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Modern 4 Columns -->
+    <footer id="footer" class="footer-modern">
+        <div class="footer-container">
+            <!-- Grid 4 Kolom -->
+            <div class="footer-grid-4-cols">
+
+                <!-- Kolom 1: Identitas -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logo.jpg" alt="Logo">
+                        <div class="logo-text">
+                            <h3>SINAR JAYA</h3>
+                            <span>KONVEKSI</span>
+                        </div>
+                    </a>
+                    <p class="brand-desc">
+                        Produsen garmen syariah modern di Kudus. Mengutamakan kualitas premium, ketepatan waktu, dan
+                        amanah dalam setiap transaksi.
+                    </p>
+                    <p class="brand-desc-real">
+                        Dukuh Salak, RT 03 / RW 05<br>
+                        Desa Padurenan, Kec. Gebog<br>
+                        Kab. Kudus, Jawa Tengah 59333
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Ikuti Kami (Social Media) -->
+                <div class="footer-col social-col">
+                    <h4 class="custom-footer-title">Ikuti Kami</h4>
+                    <div class="social-icons-minimal">
+
+                        <a href="https://www.instagram.com/sinar_jaya_konveksi_kudus/" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@sinarjayakonveksi1" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/sinarjayakonveksikudus/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 3: Tautan Terkait -->
+                <div class="footer-col links-col">
+                    <h4 class="custom-footer-title">Tautan Terkait</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="products.html">Katalog Produk</a></li>
+                        <li><a href="products.html?category=seragam-sekolah">Seragam Sekolah</a></li>
+                        <li><a href="products.html?category=seragam-kantor">Seragam Kantor</a></li>
+                        <li><a href="products.html?category=busana-muslim">Busana Muslim</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Hubungi Kami & Peta -->
+                <div class="footer-col contact-col">
+                    <h4 class="custom-footer-title">Hubungi Kami</h4>
+                    <ul class="contact-list-minimal">
+                        <li><a href="https://wa.me/6289682527190" style="color:inherit; text-decoration:none;"><i
+                                    class="fas fa-phone"></i> +62 896-8252-7190</a></li>
+                        <li><a href="mailto:maulidauli123@gmail.com" style="color:inherit; text-decoration:none;"><i
+                                    class="fas fa-envelope"></i> maulidauli123@gmail.com</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dukuh Salak, Padurenan, Kudus</li>
+                    </ul>
+
+                    <div class="footer-map-minimal">
+                        <iframe
+                            src="https://maps.google.com/maps?q=Sinar%20Jaya%20Konveksi%2C%20Padurenan%2C%20Kec.%20Gebog%2C%20Kabupaten%20Kudus%2C%20Jawa%20Tengah%2059333&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="150" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom-minimal">
+                <p>&copy; Copyright 2026 - Sinar Jaya Konveksi | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar Removed - Using separate cart.html page -->
+
+
+
+    <script src="js/data.js?v=9"></script>
+    <script src="js/product-detail.js?v=500"></script>
+    <script>
+        // Navbar scroll behavior
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            if (navbar) {
+                const scrollHandler = () => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                };
+                window.addEventListener('scroll', scrollHandler);
+                scrollHandler(); // Check init
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+

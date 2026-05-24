@@ -1,0 +1,617 @@
+/* ========================================
+   HEADER LAYOUT (Quillow Clean: Centered Menu)
+   ======================================== */
+
+:root {
+    --header-bg: transparent;
+    /* Keep original transparent overlay */
+    --header-text: #ffffff;
+    /* Keep original white text */
+    --btn-bg: #ffffff;
+    --btn-text: #1e293b;
+    --active-color: #d4af37;
+    /* Gold for active state */
+}
+
+/* Navbar Base */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--header-bg) !important;
+    padding: 20px 0;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   SCROLL STATE & VISIBILITY (Ultra Dark Glass)
+   ======================================== */
+
+/* Force Ultra-Dark Background on Scroll */
+/* Force Ultra-Dark Glass on Scroll */
+html body .navbar.scrolled {
+    background: rgba(20, 20, 20, 0.75) !important;
+    /* Lebih transparan agar blur terlihat */
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4) !important;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 1. Logo Text on Scroll (Force White) */
+html body .navbar.scrolled .logo,
+html body .navbar.scrolled .logo span {
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+/* 2. Nav Links on Scroll (Force White) */
+html body .navbar.scrolled .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* 3. Cart - Keep Gold Circle Style on Scroll */
+html body .navbar.scrolled .cart-btn {
+    background: #c5a059 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+html body .navbar.scrolled .hamburger span {
+    background-color: #ffffff !important;
+}
+
+/* ========================================
+   LIGHT MODE NAVBAR (Untuk halaman dengan background putih)
+   ======================================== */
+
+/* Navbar Light Mode -> Now Changed to Dark Glass Mode (Unified Style) */
+/* Navbar Light Mode - Initial State (Transparent on Green Background) */
+/* Navbar Dark Glass Mode (Previously Light Mode) - For White Pages */
+html body .navbar.navbar-light {
+    background: rgba(11, 32, 26, 0.95) !important;
+    /* Dark Green solid glass */
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 15px 0;
+    /* Sedikit lebih compact */
+}
+
+/* Navbar Light Mode - Scrolled State (Dark Glass Effect) */
+html body .navbar.scrolled.navbar-light {
+    background: rgba(20, 20, 20, 0.85) !important;
+    /* Gelap transparan */
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Logo Text - Force White in Dark Glass Mode */
+html body .navbar.navbar-light .logo,
+html body .navbar.navbar-light .logo span {
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+/* Nav Links - Force White */
+html body .navbar.navbar-light .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* Nav Links - Force White */
+html body .navbar.navbar-light .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* Nav Links Hover & Active - Gold accent */
+/* Nav Links Hover & Active - Green Pill Style */
+html body .navbar.navbar-light .nav-link:hover,
+html body .navbar.navbar-light .nav-link.active {
+    background: #ffffff !important;
+    color: #1e4d40 !important;
+    /* Green */
+    border-radius: 50px !important;
+    padding: 6px 18px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+    border-bottom: 3px solid #1e4d40 !important;
+    text-shadow: none !important;
+}
+
+/* Dropdown Arrow */
+html body .navbar.navbar-light .nav-link i,
+html body .navbar.navbar-light .dropdown-toggle i {
+    color: #6b7280 !important;
+}
+
+/* Cart Button - Dark */
+html body .navbar.navbar-light .cart-btn {
+    color: #1e293b !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html body .navbar.navbar-light .cart-btn:hover {
+    background: rgba(30, 77, 64, 0.1) !important;
+    color: #1e4d40 !important;
+}
+
+/* Tombol Telepon - Light Mode (sama seperti di Home) */
+html body .navbar.navbar-light .btn-call-us {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+html body .navbar.navbar-light .btn-call-us:hover {
+    background: #f8fafc !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-2px);
+}
+
+/* Glass effect when clicked - Light Mode */
+html body .navbar.navbar-light .btn-call-us:active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+    transform: scale(0.98);
+}
+
+/* Hamburger - Dark */
+html body .navbar.navbar-light .hamburger span {
+    background-color: #1e293b !important;
+}
+
+/* Container Layout - 3 Column Grid for True Centering */
+.nav-container {
+    display: grid;
+    grid-template-columns: 250px 1fr 250px;
+    /* Wider side columns to ensure center stays center */
+    align-items: center;
+    width: 95%;
+    /* Increase width to prevent cramping */
+    max-width: 1400px;
+    /* Allow wider spread on large screens */
+    margin: 0 auto;
+}
+
+/* Logo - Left Aligned */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    justify-self: start;
+    min-width: max-content;
+    /* Ensure logo name doesn't wrap */
+}
+
+.logo span {
+    color: var(--header-text) !important;
+    font-size: 1.1rem;
+    /* Slightly smaller for balance */
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+    /* Add breathing room */
+}
+
+.logo img {
+    border-radius: 8px;
+}
+
+/* Navigation Menu - Center Aligned */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    /* Optimize gap for neatness */
+    justify-self: center;
+    /* Center in grid cell */
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    /* Prevent menu items from wrapping */
+    align-items: center;
+    /* Ensure vertical center */
+}
+
+.nav-link {
+    color: var(--header-text) !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.3px;
+    padding: 8px 16px;
+    /* Added padding for box shape */
+    position: relative;
+    border-radius: 6px;
+    /* Rounded corners */
+    border: 1px solid transparent;
+    /* Prevent layout shift */
+}
+
+/* ========================================
+   ACTIVE STATE & GLASS EFFECT
+   ======================================== */
+
+/* Default State (Transparent Header) */
+.nav-link:hover,
+.nav-link.active,
+.dropdown-item:hover>.nav-link {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 50px;
+    padding: 8px 20px;
+}
+
+/* SCROLLED State (Dark Header) - White Pill Style */
+/* SCROLLED State (Dark Header) - White Pill Style */
+html body .navbar.scrolled .nav-link:hover,
+html body .navbar.scrolled .nav-link.active,
+html body .navbar.scrolled .dropdown-item:hover>.nav-link {
+    background: #ffffff !important;
+    color: #1e4d40 !important;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border-bottom: 3px solid #ffd700 !important;
+    padding: 6px 20px;
+    transform: translateY(-1px);
+    backdrop-filter: none;
+}
+
+/* Underline Effect */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #ffd700;
+    /* Gold */
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 60%;
+    /* Neat small underline */
+}
+
+.nav-link i {
+    font-size: 0.75rem;
+    margin-left: 4px;
+    opacity: 0.8;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ffffff !important;
+    min-width: 220px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    text-align: left;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-item {
+    position: relative;
+    /* Context for absolute dropdown */
+}
+
+.dropdown-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 20px;
+    color: #334155 !important;
+    /* Slate blue dark */
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+    background: #f8fafc;
+    color: #c5a059 !important;
+    /* Gold accent */
+    padding-left: 25px;
+}
+
+.dropdown-menu li a:hover {
+    background: #f8fafc;
+    color: var(--active-color) !important;
+}
+
+/* Navigation Actions - Right Aligned */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Tighter grouping for actions */
+    justify-self: end;
+    /* Align to end of grid cell */
+}
+
+/* Tombol Telepon - Quillow Style (White Box) */
+.btn-call-us {
+    order: 2;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: none !important;
+    letter-spacing: 0.3px;
+}
+
+.btn-call-us i {
+    font-size: 0.9rem;
+}
+
+.btn-call-us:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Glass effect when clicked */
+.btn-call-us:active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(0.98);
+}
+
+/* Cart Button - Glass Default, Gold when Active/Has Items */
+/* Cart Button - Default GOLD (Yellow) when at top */
+.cart-btn {
+    order: 1;
+    background: #c5a059 !important;
+    /* Gold Solid */
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 1.1rem;
+    cursor: pointer;
+    position: relative;
+    padding: 12px;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+}
+
+/* Gold style when clicked or has items */
+.cart-btn:active,
+.cart-btn.has-items {
+    background: #c5a059 !important;
+    /* Muted Gold */
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+}
+
+.cart-btn:hover {
+    background: #b08d45 !important;
+    transform: scale(1.05);
+}
+
+.cart-btn.has-items:hover {
+    background: #b08d45 !important;
+    /* Darker Gold on Hover */
+}
+
+.cart-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #c5a059;
+    /* Muted Gold */
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    /* White border for visibility */
+}
+
+/* Hamburger Menu (Mobile) */
+.hamburger {
+    order: 3;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--header-text);
+    border-radius: 2px;
+}
+
+/* Remove Hero Padding */
+.hero-futuristic {
+    padding-top: 0;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .nav-container {
+        display: flex;
+        /* Revert to flex for mobile */
+        justify-content: space-between;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.98);
+        /* Dark mobile menu */
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        transition: 0.4s;
+        justify-self: auto;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-link {
+        font-size: 1.2rem;
+        color: #ffffff !important;
+        margin: 15px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .logo,
+    .nav-actions {
+        justify-self: auto;
+    }
+
+    .btn-call-us {
+        display: none;
+        /* Hide Call Us on generic mobile view if crowded, or keep */
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        /* Slide out */
+        width: 100%;
+        height: 100vh;
+        background: #ffffff;
+        /* White bg for mobile menu */
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        transition: 0.4s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-link {
+        font-size: 1.2rem;
+        color: var(--header-text) !important;
+    }
+}
+
+/* --- OVERRIDES FOR DARK GLASS ON LIGHT PAGES --- */
+/* Force all elements inside navbar-light to be white/light since background is now dark */
+
+/* Icon Hamburger */
+html body .navbar.navbar-light .hamburger span {
+    background-color: #ffffff !important;
+}
+
+/* Cart Button - Keep Gold Circle Style */
+html body .navbar.navbar-light .cart-btn {
+    background: #c5a059 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+html body .navbar.navbar-light .cart-btn:hover {
+    background: #b08d45 !important;
+}
+
+/* Dropdown toggles */
+html body .navbar.navbar-light .nav-link i {
+    color: #ffffff !important;
+}
+
+/* Call Us Button - White Solid, Glass on Click */
+html body .navbar.navbar-light .btn-call-us {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+
+html body .navbar.navbar-light .btn-call-us:active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    transform: scale(0.98);
+}
+
+/* SUPER FORCE Override for Cart Icon Color */
+html body .cart-btn i,
+html body .navbar .cart-btn i,
+html body .navbar.scrolled .cart-btn i,
+html body .navbar.navbar-light .cart-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}

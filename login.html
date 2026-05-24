@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Member | Sinar Jaya Konveksi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0f3d24;
+            /* Deep Tech Green */
+            --gold: #FFD700;
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #f0fdf4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #051910;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- ANIMATED BACKGROUND (Brighter Version) --- */
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Lighter Luxury Green Gradient */
+            background: radial-gradient(circle at 20% 20%, #1b5e43 0%, #08291b 90%);
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.5;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #276749;
+            /* Brighter Green Orb */
+            top: -100px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+
+        /* ... (styles keep orb-2 and orb-3 logic similar but can tweak opacity if needed) ... */
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #2f855a;
+            bottom: -50px;
+            right: -50px;
+            animation-duration: 18s;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: #D69E2E;
+            top: 40%;
+            right: 20%;
+            opacity: 0.4;
+            animation-duration: 22s;
+            animation-delay: -2s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(30px, 40px) scale(1.1);
+            }
+        }
+
+        /* --- GLASS CARD --- */
+        .login-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 420px;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            /* Slighly more visible glass */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: cardEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Glass Decoration Top Right */
+        .glass-circle-deco {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            z-index: 11;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            animation: floatDeco 6s infinite ease-in-out;
+        }
+
+        @keyframes floatDeco {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .brand-logo {
+            margin-bottom: 25px;
+        }
+
+        .brand-logo img {
+            height: 60px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            color: #e2e8f0;
+            font-size: 14px;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Lighter subtitle */
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        /* PASSWORD TOGGLE ICON */
+        .password-toggle-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            z-index: 5;
+            transition: color 0.3s;
+        }
+
+        .password-toggle-icon:hover {
+            color: var(--gold);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            /* Lighter glass input */
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2f855a 0%, #1a4a36 100%);
+            /* Brighter Green Button */
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-auth:hover {
+            background: linear-gradient(135deg, #1a4a36 0%, var(--gold) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: var(--gold);
+        }
+
+        .auth-footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .auth-footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .auth-footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            background: rgba(255, 99, 99, 0.2);
+            border: 1px solid rgba(255, 99, 99, 0.4);
+            color: #ffcccc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- SUCCESS MODAL STYLES (Kept & Available) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .success-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            transform: scale(0.8);
+            transition: transform 0.3s;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+        }
+
+        .modal-overlay.active .success-card {
+            transform: scale(1);
+        }
+
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #48bb78 0%, #2f855a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 36px;
+            box-shadow: 0 10px 20px rgba(72, 187, 120, 0.4);
+            animation: popCheck 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popCheck {
+            0% {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #1a202c;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .success-desc {
+            color: #718096;
+            font-size: 15px;
+        }
+
+        /* Back Button */
+        .btn-back-home {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-back-home:hover {
+            color: var(--gold);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <a href="index.html" class="btn-back-home">
+        <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+    </a>
+
+    <!-- Glass Decoration -->
+    <div class="login-card">
+        <div class="glass-circle-deco"></div>
+
+        <div class="brand-logo">
+            <img src="images/logo.jpg" alt="Sinar Jaya" style="width: 70px; height: auto;">
+        </div>
+
+        <h1>Selamat Datang</h1>
+        <p class="subtitle">Platform Konveksi Syariah Terpercaya</p>
+
+        <div id="errorBox" class="error-msg"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <input type="email" id="email" class="form-input" required placeholder="Alamat Email">
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" class="form-input" required placeholder="Kata Sandi">
+                <i class="fas fa-eye password-toggle-icon" id="togglePassword"></i>
+            </div>
+            <button type="submit" class="btn-auth" id="loginBtn">Masuk Akun</button>
+        </form>
+
+        <div class="auth-footer">
+            Belum punya akun? <a href="register.html">Daftar Sekarang</a>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal" class="modal-overlay">
+        <div class="success-card">
+            <div class="checkmark-circle">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="success-title">Login Berhasil!</h3>
+            <p class="success-desc" id="userNameDisplay">Selamat Datang...</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            // Toggle type
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Toggle icon
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const errorBox = document.getElementById('errorBox');
+            const successModal = document.getElementById('successModal');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+
+            // UI Loading state
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Memproses...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+            errorBox.style.display = 'none';
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.status === 'success') {
+                    // Simpan Token
+                    localStorage.setItem('sinarJayaToken', data.token);
+                    localStorage.setItem('sinarJayaUser', JSON.stringify(data.user));
+
+                    // CEK REDIRECT (Smart Logic)
+                    const redirectUrl = localStorage.getItem('redirectAfterLogin') || 'index.html';
+                    const destinationName = redirectUrl === 'checkout.html' ? 'Halaman Checkout' : 'Beranda';
+                    localStorage.removeItem('redirectAfterLogin');
+
+                    // SHOW BEAUTIFUL MODAL
+                    btn.innerHTML = 'Sukses!';
+                    userNameDisplay.innerHTML = `Selamat Datang, <b>${data.user.name}</b><br>Mengalihkan ke ${destinationName}...`;
+                    successModal.classList.add('active');
+
+                    // Tunggu 1.5 detik
+                    setTimeout(() => {
+                        window.location.href = redirectUrl;
+                    }, 1500);
+
+                } else {
+                    throw new Error(data.message || 'Email atau password salah');
+                }
+            } catch (err) {
+                errorBox.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${err.message}`;
+                errorBox.style.display = 'block';
+                btn.innerHTML = originalBtnText;
+                btn.style.opacity = '1';
+                btn.disabled = false;
+
+                // Shake Animation for error
+                const card = document.querySelector('.login-card');
+                card.style.animation = 'none';
+                card.offsetHeight; /* trigger reflow */
+                card.style.animation = 'shake 0.5s';
+            }
+        });
+    </script>
+    <style>
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            50% {
+                transform: translateX(10px);
+            }
+
+            75% {
+                transform: translateX(-10px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</body>
+
+</html>

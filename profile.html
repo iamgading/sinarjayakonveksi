@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun Saya | Sinar Jaya Konveksi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=500">
+
+    <style>
+        :root {
+            --primary-dark: #0f3d24;
+            --emerald: #14332b;
+            --gold: #FFD700;
+            --text-light: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #f0fdf4;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- PROFESSIONAL BACKGROUND DECORATION --- */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(at 0% 0%, rgba(30, 77, 64, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(212, 163, 115, 0.1) 0px, transparent 50%);
+            z-index: -2;
+        }
+
+        /* Subtle Pattern Grid */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--primary-dark) 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.2;
+            animation: moveBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: #2f855a;
+            top: 10%;
+            left: -50px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--gold);
+            bottom: 10%;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes moveBlob {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--primary-dark) !important;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            gap: 10px;
+        }
+
+        /* Main Layout */
+        .profile-container {
+            max-width: 1100px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                margin-top: 80px;
+            }
+        }
+
+        /* Dashboard Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Profile Sidebar Components */
+        .user-info {
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a5c38 100%);
+            color: var(--gold);
+            border: 4px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 20px;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #e53e3e;
+            color: #c53030;
+            background: transparent;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-logout:hover {
+            background: #e53e3e;
+            color: white;
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.2);
+        }
+
+        /* Order List Items */
+        .order-item {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #edf2f7;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .order-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 16px;
+            font-family: monospace;
+        }
+
+        .order-date {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fffaf0;
+            color: #9c4221;
+        }
+
+        .status-success {
+            background: #f0fff4;
+            color: #276749;
+        }
+
+        .status-process {
+            background: #ebf8ff;
+            color: #2c5282;
+        }
+
+        .status-cancelled {
+            background: #fff5f5;
+            color: #9b2c2c;
+        }
+
+        .order-products {
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 2px solid #edf2f7;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px dashed #edf2f7;
+        }
+
+        .order-total {
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 15px;
+        }
+
+        .btn-detail {
+            background: var(--primary-dark);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-detail:hover {
+            background: #1a5c38;
+            transform: scale(1.05);
+        }
+
+        /* Modal Overlays */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            background: #f8fafc;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--primary-dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #a0aec0;
+        }
+
+        .close-modal:hover {
+            color: #2d3748;
+        }
+
+        .modal-body {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #edf2f7;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-wa {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-wa:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.jpg" alt="Logo" style="height: 40px; border-radius: 8px;">
+                    <span>Sinar Jaya</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="index.html" style="text-decoration: none; color: white; font-size: 14px;"><i
+                            class="fas fa-home"></i> Beranda</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="profile-container">
+        <!-- Sidebar - Profile Info -->
+        <aside class="glass-card user-info">
+            <div class="avatar-circle" id="userInitial">U</div>
+            <h2 class="user-name" id="userName">Loading...</h2>
+            <p class="user-email" id="userEmail">...</p>
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Keluar Akun
+            </button>
+        </aside>
+
+        <!-- Content - Order History -->
+        <main class="glass-card">
+            <h3 class="card-title">
+                <i class="fas fa-shopping-bag" style="color: var(--gold);"></i>
+                Riwayat Pesanan Anda
+            </h3>
+            <div id="orderList">
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 15px;">Mengambil data pesanan...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div id="orderModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detail Transaksi</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Data dinamis di sini -->
+            </div>
+            <div class="modal-footer">
+                <a href="#" id="waButton" target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> Tanya Admin via WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGOUT CONFIRM MODAL -->
+    <div id="logoutModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="modal-body" style="padding: 40px 30px;">
+                <div
+                    style="width: 70px; height: 70px; background: #fff5f5; color: #e53e3e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 30px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <h3 style="margin-bottom: 10px; color: #2d3748; font-family: 'Playfair Display', serif;">Konfirmasi
+                    Keluar</h3>
+                <p style="color: #718096; margin-bottom: 30px; font-size: 14px;">Apakah Anda yakin ingin keluar dari
+                    akun Anda?</p>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <button onclick="closeLogoutModal()"
+                        style="padding: 12px 25px; border: 1px solid #cbd5e0; background: white; border-radius: 12px; cursor: pointer; font-weight: 600;">Batal</button>
+                    <button onclick="confirmLogout()"
+                        style="padding: 12px 25px; border: none; background: #e53e3e; color: white; border-radius: 12px; cursor: pointer; font-weight: 600;">Ya,
+                        Keluar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- UTILS ---
+        const formatRupiah = (num) => 'Rp ' + num.toLocaleString('id-ID');
+        const formatDate = (dateString) => {
+            const options = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        let myOrders = [];
+
+        // --- MODAL CONTROLS ---
+        function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
+        function showLogoutModal() { document.getElementById('logoutModal').classList.add('active'); }
+        function closeLogoutModal() { document.getElementById('logoutModal').classList.remove('active'); }
+        function confirmLogout() {
+            localStorage.removeItem('sinarJayaToken');
+            localStorage.removeItem('sinarJayaUser');
+            window.location.href = 'index.html';
+        }
+
+        window.onclick = (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal(); closeLogoutModal();
+            }
+        };
+
+        // --- RENDER DETAIL ---
+        function showDetail(index) {
+            const order = myOrders[index];
+            const body = document.getElementById('modalBody');
+            const waBtn = document.getElementById('waButton');
+
+            const addr = order.address || {};
+            const fullAddr = `${addr.address || '-'}, ${addr.district || ''}, ${addr.city || ''}, ${addr.province || ''}`;
+
+            const itemsHtml = order.items.map(item => `
+                <div style="display:flex; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid #f8fafc; padding-bottom:8px;">
+                    <div>
+                        <div style="font-weight:600; color:#2d3748; font-size:14px;">${item.name}</div>
+                        <div style="font-size:12px; color:#718096; margin-top:2px;">${item.qty} x ${formatRupiah(item.price)}</div>
+                        ${item.addon ? `<div style="font-size:11px; color:#d69e2e; margin-top:2px;">+ ${item.addon.name}</div>` : ''}
+                    </div>
+                    <div style="font-weight:700; color:#2d3748; font-size:14px;">
+                        ${formatRupiah((item.qty * item.price) + (item.addon ? item.qty * item.addon.price : 0))}
+                    </div>
+                </div>
+            `).join('');
+
+            body.innerHTML = `
+                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #edf2f7;">
+                    <div style="font-size: 11px; color: #a0aec0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px;">No. Invoice</div>
+                    <div style="font-family: monospace; font-size: 18px; font-weight: 700; color: var(--primary-dark);">${order.orderNumber}</div>
+                    <div style="margin-top: 5px; font-size: 12px; color: #718096;">Dipesan pada: ${formatDate(order.createdAt)}</div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-size: 14px; margin-bottom: 12px; color: #2d3748;">Produk</h4>
+                    ${itemsHtml}
+                </div>
+
+                <div style="background: #fcfcfc; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; font-size:14px;"><span>Subtotal</span><span>${formatRupiah(order.subtotal)}</span></div>
+                    <div style="display:flex; justify-content:space-between; font-size:14px; margin-top:5px;"><span>Ongkos Kirim</span><span>${formatRupiah(order.shipping?.cost || 0)}</span></div>
+                    <div style="display:flex; justify-content:space-between; font-size:14px; margin-top:5px;"><span>Biaya Layanan</span><span>${formatRupiah(order.serviceFee || 0)}</span></div>
+                    <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:700; color:var(--primary-dark); margin-top:12px; border-top:2px solid #fff; padding-top:10px;">
+                        <span>Total Bayar</span><span>${formatRupiah(order.total)}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 14px; margin-bottom: 8px; color: #2d3748;">Alamat Pengiriman</h4>
+                    <div style="font-size: 13px; line-height: 1.5; color: #4a5568;">
+                        <span style="font-weight:700;">${addr.name || '-'}</span> (${addr.phone || '-'})<br>
+                        ${fullAddr}
+                    </div>
+                </div>
+            `;
+
+            const message = encodeURIComponent(`Halo Admin Sinar Jaya, saya ingin bertanya tentang pesanan saya (Invoice: ${order.orderNumber}).`);
+            waBtn.href = `https://wa.me/6289682527190?text=${message}`;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        // --- AUTH & DATA LOAD ---
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('sinarJayaToken');
+            const userStr = localStorage.getItem('sinarJayaUser');
+
+            if (!token || !userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(userStr);
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('userInitial').textContent = user.name.charAt(0).toUpperCase();
+
+            document.getElementById('logoutBtn').onclick = showLogoutModal;
+
+            const list = document.getElementById('orderList');
+            try {
+                const res = await fetch('/api/user/orders', { headers: { 'Authorization': token } });
+                if (res.status === 401) {
+                    localStorage.clear(); window.location.href = 'login.html'; return;
+                }
+
+                myOrders = await res.json();
+                if (myOrders.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-box-open fa-3x" style="color: #edf2f7; margin-bottom: 15px;"></i>
+                            <p>Belum ada transaksi.</p>
+                            <a href="index.html#products" style="color: var(--primary-dark); font-weight: bold; text-decoration:none;">Mulai Belanja</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                list.innerHTML = myOrders.map((order, i) => {
+                    let sClass = 'status-pending', sText = 'Menunggu';
+                    if (order.status === 'confirmed') { sClass = 'status-process'; sText = 'Dikonfirmasi'; }
+                    else if (order.status === 'processing') { sClass = 'status-process'; sText = 'Diproses'; }
+                    else if (order.status === 'shipped') { sClass = 'status-process'; sText = 'Dikirim'; }
+                    else if (order.status === 'delivered') { sClass = 'status-success'; sText = 'Selesai'; }
+                    else if (order.status === 'cancelled') { sClass = 'status-cancelled'; sText = 'Dibatalkan'; }
+
+                    const itemsText = order.items.map(it => `• ${it.name} (${it.qty}x)`).join('<br>');
+
+                    return `
+                        <div class="order-item">
+                            <div class="order-header">
+                                <div>
+                                    <div class="order-id">${order.orderNumber}</div>
+                                    <div class="order-date"><i class="far fa-calendar-alt"></i> ${formatDate(order.createdAt)}</div>
+                                </div>
+                                <span class="status-badge ${sClass}">${sText}</span>
+                            </div>
+                            <div class="order-products">${itemsText}</div>
+                            <div class="order-footer">
+                                <div class="order-total">Total: ${formatRupiah(order.total)}</div>
+                                <button onclick="showDetail(${i})" class="btn-detail">Lihat Detail</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                list.innerHTML = '<p style="color:#e53e3e; text-align:center;">Gagal memuat data.</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>

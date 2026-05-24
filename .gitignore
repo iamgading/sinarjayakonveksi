@@ -1,0 +1,7 @@
+node_modules/
+*.sqlite
+db/*.sqlite
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

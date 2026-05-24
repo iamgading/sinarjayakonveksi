@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sinar Jaya Konveksi - Produsen garmen syariah berkualitas dari Kudus. Menyediakan seragam, busana muslim, dan pakaian jadi dengan prinsip amanah.">
+    <title>Sinar Jaya Konveksi | Mitra Konveksi Syariah Modern</title>
+    <!-- Fonts: Playfair Display (Serif) & Lato (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icon -->
+    <link rel="preload" as="image" href="images/hero-image.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        media="print" onload="this.media='all'">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=104">
+    <link rel="stylesheet" href="css/custom_category.css?v=103">
+    <link rel="stylesheet" href="css/fixes.css?v=121">
+    <link rel="stylesheet" href="css/fluid_design.css?v=103">
+    <link rel="stylesheet" href="css/about-gallery.css?v=103">
+    <link rel="stylesheet" href="css/footer.css?v=124">
+    <link rel="stylesheet" href="css/hero-futuristic.css?v=103">
+    <link rel="stylesheet" href="css/header-clean.css?v=121">
+    <link rel="stylesheet" href="css/testimonials-modern.css?v=103">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f3d24">
+    <link rel="apple-touch-icon" href="images/logo.jpg">
+</head>
+
+<body>
+    <!-- Preloader Removed -->
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Logo Sinar Jaya Konveksi"
+                    style="height: 40px; width: auto; border-radius: 8px; margin-right: 12px;">
+                <span>Sinar Jaya Konveksi</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="products.html" class="nav-link">Katalog</a></li>
+                <li class="dropdown-item">
+                    <a href="#" class="nav-link dropdown-toggle">Detail Produk <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="spesifikasi-bahan.html">Spesifikasi Bahan</a></li>
+                        <li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>
+                        <li><a href="galeri-detail.html">Galeri Detail</a></li>
+                    </ul>
+                </li>
+                <li><a href="cara-pesan.html" class="nav-link">Cara Pesan</a></li>
+            </ul>
+
+            <!-- Action Buttons Container -->
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-auth-nav" id="authBtn"
+                    style="text-decoration: none; color: white; font-weight: 600; font-size: 14px; white-space: nowrap;">
+                    <i class="fas fa-user"></i> <span id="authText">Masuk</span>
+                </a>
+
+                <a href="tel:+6289682527190" class="btn-call-us"
+                    style="white-space: nowrap; font-size: 13px; padding: 8px 15px;">
+                    <i class="fas fa-phone"></i> Telepon
+                </a>
+
+                <button class="cart-btn" id="cartBtn" style="position: relative;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Logic Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('sinarJayaToken');
+            const userStr = localStorage.getItem('sinarJayaUser');
+
+            const authBtn = document.getElementById('authBtn');
+            const authText = document.getElementById('authText');
+
+            if (token && userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    authBtn.href = "profile.html";
+                    authBtn.innerHTML = `<i class="fas fa-user-circle"></i> ${user.name.split(' ')[0]}`;
+                } catch (e) { localStorage.removeItem('sinarJayaToken'); }
+            }
+        });
+    </script>
+    <!-- Hero Section - Futuristic Design -->
+    <section class="hero-futuristic" id="home">
+        <!-- Animated Background Elements -->
+        <div class="hero-bg-elements">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="hero-wrapper">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Content -->
+                    <div class="hero-main-content">
+                        <!-- Animated Badge -->
+                        <div class="hero-badge-futuristic">
+                            <span class="badge-glow"></span>
+                            <span>Mitra Konveksi Terpercaya Sejak 2014</span>
+                        </div>
+
+                        <!-- Main Title with Gradient -->
+                        <h1 class="hero-title-futuristic">
+                            <span class="title-line">Konveksi</span>
+                            <span class="title-highlight">
+                                <span class="gradient-glow">Syariah</span>
+                            </span>
+                            <span class="title-accent">Modern & Amanah</span>
+                        </h1>
+
+                        <!-- Subtitle -->
+                        <p class="hero-tagline">
+                            Teknologi Modern • Harga Terjangkau • Kualitas Premium
+                        </p>
+
+                        <!-- Description -->
+                        <p class="hero-desc-futuristic" style="text-align: justify;">
+                            Berlokasi di pusat industri konveksi <strong>Kudus, Jawa Tengah</strong>.
+                            Kami menghadirkan solusi seragam dan pakaian jadi dengan standar kualitas tinggi serta
+                            mengedepankan pelayanan yang profesional dalam setiap transaksi.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="hero-cta-group">
+                            <a href="products.html" class="cta-primary">
+                                <span class="cta-icon"><i class="fas fa-th-large"></i></span>
+                                <span class="cta-text">
+                                    <span class="cta-label">Explore</span>
+                                    <span class="cta-title">Katalog Produk</span>
+                                </span>
+                                <span class="cta-arrow"><i class="fas fa-arrow-right"></i></span>
+                            </a>
+                            <a href="https://wa.me/6289682527190" class="cta-secondary" target="_blank">
+                                <span class="cta-icon"><i class="fab fa-whatsapp"></i></span>
+                                <span class="cta-text">
+                                    <span class="cta-label">Gratis</span>
+                                    <span class="cta-title">Konsultasi</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Stats Cards -->
+                    <div class="hero-stats-panel">
+                        <div class="stats-card">
+                            <div class="stat-item-futuristic">
+                                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-num">10<sup>+</sup></span>
+                                    <span class="stat-txt">Tahun Pengalaman</span>
+                                </div>
+                            </div>
+                            <div class="stat-item-futuristic">
+                                <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-num">5000<sup>+</sup></span>
+                                    <span class="stat-txt">Produk Terjual</span>
+                                </div>
+                            </div>
+                            <div class="stat-item-futuristic">
+                                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-num">500<sup>+</sup></span>
+                                    <span class="stat-txt">Pelanggan Puas</span>
+                                </div>
+                            </div>
+                            <div class="stat-item-futuristic highlight">
+                                <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-num">100<sup>%</sup></span>
+                                    <span class="stat-txt">Jaminan Kualitas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Features -->
+                        <div class="quick-features">
+                            <div class="feature-chip">
+                                <i class="fas fa-truck"></i> Pengiriman Seluruh Indonesia
+                            </div>
+                            <div class="feature-chip">
+                                <i class="fas fa-palette"></i> Custom Design
+                            </div>
+                            <div class="feature-chip">
+                                <i class="fas fa-shield-alt"></i> Bergaransi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator (Minimal) -->
+        <a href="#about" class="scroll-indicator minimal">
+            <div class="scroll-arrow-box">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </a>
+    </section>
+    <!-- About Section - Futuristic Design -->
+    <section class="about-futuristic" id="about">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header-modern">
+                <span class="section-tag">
+                    <i class="fas fa-building"></i>
+                    Tentang Kami
+                </span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    DEDIKASI & <span style="color: var(--secondary); font-style: italic;">KUALITAS</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 15px; border-radius: 2px;">
+                </div>
+                <p class="section-subtitle-modern">
+                    Mengenal lebih dekat Sinar Jaya Konveksi sebagai mitra produksi terpercaya Anda
+                </p>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="about-main-grid">
+                <!-- Left Side - Company Info -->
+                <div class="about-info-panel">
+                    <!-- Intro Card -->
+                    <div class="info-card-modern">
+                        <div class="card-header-bar">
+                            <span class="header-dot"></span>
+                            <span class="header-dot"></span>
+                            <span class="header-dot"></span>
+                        </div>
+                        <div class="card-content" style="text-align: justify;">
+                            <h3>
+                                <i class="fas fa-map-pin"></i>
+                                Pusat Konveksi di Kudus
+                            </h3>
+                            <p>
+                                <strong>Sinar Jaya Konveksi</strong> berlokasi strategis di Desa Padurenan,
+                                Gebog, Kudus Jawa Tengah. Kami menggabungkan keahlian pengrajin lokal dengan manajemen
+                                produksi modern.
+                            </p>
+                            <p>
+                                Kami menghadirkan pakaian berkualitas dengan jahitan rapi, bahan terbaik, serta proses
+                                produksi yang halal demi kenyamanan dan kepercayaan pelanggan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Features Grid -->
+                    <div class="features-modern-grid">
+                        <div class="feature-card-modern">
+                            <div class="feature-icon-modern">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div class="feature-content-modern">
+                                <h4>Lokasi Strategis</h4>
+                                <p>Akses bahan baku mudah & cepat</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-modern">
+                            <div class="feature-icon-modern">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="feature-content-modern">
+                                <h4>SDM Profesional</h4>
+                                <p>Tenaga jahit berpengalaman</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Right Side - Founder & Gallery -->
+                <div class="about-visual-panel">
+                    <!-- Image Gallery -->
+                    <div class="gallery-modern">
+                        <div class="gallery-item-modern large">
+                            <img src="images/about/tim produksi.jpeg" alt="Tim Produksi" loading="lazy"
+                                onerror="this.src='https://via.placeholder.com/400x250?text=Tim+Produksi'">
+                            <div class="gallery-overlay-modern">
+                                <span><i class="fas fa-users"></i> Tim Produksi Kami</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item-modern">
+                            <img src="images/about/bordir komputer.jpeg" alt="Bordir Komputer" loading="lazy"
+                                onerror="this.src='https://via.placeholder.com/200x150?text=Bordir'">
+                            <div class="gallery-overlay-modern">
+                                <span><i class="fas fa-cogs"></i> Bordir Komputer</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item-modern">
+                            <img src="images/about/tempat sablon.jpeg" alt="Screen Printing Workshop" loading="lazy"
+                                onerror="this.src='https://via.placeholder.com/200x150?text=Sablon'">
+                            <div class="gallery-overlay-modern">
+                                <span><i class="fas fa-paint-roller"></i> Screen Printing Workshop</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Fitur Ekstra di Bawah Galeri -->
+                    <div class="features-modern-grid" style="margin-top: 30px; grid-template-columns: repeat(2, 1fr);">
+                        <div class="feature-card-modern" style="padding: 15px;">
+                            <div class="feature-icon-modern" style="width: 40px; height: 40px; font-size: 1.2rem;">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="feature-content-modern">
+                                <h4 style="font-size: 1.1rem; margin-bottom: 5px;">Bahan Premium</h4>
+                                <p style="font-size: 0.85rem; margin: 0; line-height: 1.4;">Pilihan kain terbaik & awet
+                                </p>
+                            </div>
+                        </div>
+                        <div class="feature-card-modern" style="padding: 15px;">
+                            <div class="feature-icon-modern" style="width: 40px; height: 40px; font-size: 1.2rem;">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="feature-content-modern">
+                                <h4 style="font-size: 1.1rem; margin-bottom: 5px;">Harga Amanah</h4>
+                                <p style="font-size: 0.85rem; margin: 0; line-height: 1.4;">Jujur, transparan & bersaing
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+
+    <div
+        style="width: 100%; height: 2px; background: linear-gradient(to right, transparent, var(--secondary), transparent);">
+    </div>
+
+    <!-- Products Category Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Produk Utama</span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    SINAR JAYA <span style="color: var(--secondary); font-style: italic;">KONVEKSI</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 15px; border-radius: 2px;">
+                </div>
+                <p>Kami menyediakan berbagai produk konveksi dengan pilihan bahan dan harga yang dapat disesuaikan
+                    dengan kebutuhan Anda.</p>
+            </div>
+            <div id="mainProductsContainer">
+                <!-- Loaded dynamically via JS -->
+            </div>
+            <div class="text-center" style="text-align: center; margin-top: 50px;">
+                <a href="products.html" class="btn btn-primary">
+                    Lihat Semua Produk <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div
+        style="width: 100%; height: 2px; background: linear-gradient(to right, transparent, var(--secondary), transparent);">
+    </div>
+
+    <!-- Join With Us / Program Kerjasama -->
+    <section style="padding: 80px 0; background: #fff;">
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span class="section-tag">
+                    <i class="fas fa-handshake"></i>
+                    PROGRAM KERJASAMA
+                </span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    JOIN <span style="color: var(--secondary); font-style: italic;">WITH US</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 15px; border-radius: 2px;">
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px;">
+                <!-- Card 1: Open Reseller -->
+                <div style="background: #fff; border: 1px solid #e9ecef; border-radius: 16px; padding: 40px 25px; text-align: center; transition: all 0.4s ease; cursor: default; box-shadow: 0 5px 20px rgba(0,0,0,0.08);"
+                    onmouseenter="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 50px rgba(0,0,0,0.15)'; this.style.borderColor='var(--secondary)';"
+                    onmouseleave="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 20px rgba(0,0,0,0.08)'; this.style.borderColor='#e9ecef';">
+                    <div
+                        style="width: 70px; height: 70px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-store" style="font-size: 2rem; color: var(--secondary);"></i>
+                    </div>
+                    <h3 style="color: #1a1a1a; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">Open Reseller
+                    </h3>
+                    <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
+                        Bergabung sebagai reseller dan dapatkan harga khusus untuk penjualan kembali
+                    </p>
+                </div>
+
+                <!-- Card 2: Open Dropship -->
+                <div style="background: #fff; border: 1px solid #e9ecef; border-radius: 16px; padding: 40px 25px; text-align: center; transition: all 0.4s ease; cursor: default; box-shadow: 0 5px 20px rgba(0,0,0,0.08);"
+                    onmouseenter="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 50px rgba(0,0,0,0.15)'; this.style.borderColor='var(--secondary)';"
+                    onmouseleave="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 20px rgba(0,0,0,0.08)'; this.style.borderColor='#e9ecef';">
+                    <div
+                        style="width: 70px; height: 70px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-tshirt" style="font-size: 2rem; color: var(--secondary);"></i>
+                    </div>
+                    <h3 style="color: #1a1a1a; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">Open Dropship
+                    </h3>
+                    <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
+                        Jual produk kami tanpa stok barang, kami yang mengerjakan dan mengirimkan
+                    </p>
+                </div>
+
+                <!-- Card 3: Open Partai Besar -->
+                <div style="background: #fff; border: 1px solid #e9ecef; border-radius: 16px; padding: 40px 25px; text-align: center; transition: all 0.4s ease; cursor: default; box-shadow: 0 5px 20px rgba(0,0,0,0.08);"
+                    onmouseenter="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 50px rgba(0,0,0,0.15)'; this.style.borderColor='var(--secondary)';"
+                    onmouseleave="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 20px rgba(0,0,0,0.08)'; this.style.borderColor='#e9ecef';">
+                    <div
+                        style="width: 70px; height: 70px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-boxes" style="font-size: 2rem; color: var(--secondary);"></i>
+                    </div>
+                    <h3 style="color: #1a1a1a; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">Open Partai
+                        Besar</h3>
+                    <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
+                        Harga spesial untuk pemesanan dalam jumlah besar dan kebutuhan korporasi
+                    </p>
+                </div>
+
+                <!-- Card 4: Open Tender -->
+                <div style="background: #fff; border: 1px solid #e9ecef; border-radius: 16px; padding: 40px 25px; text-align: center; transition: all 0.4s ease; cursor: default; box-shadow: 0 5px 20px rgba(0,0,0,0.08);"
+                    onmouseenter="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 50px rgba(0,0,0,0.15)'; this.style.borderColor='var(--secondary)';"
+                    onmouseleave="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 20px rgba(0,0,0,0.08)'; this.style.borderColor='#e9ecef';">
+                    <div
+                        style="width: 70px; height: 70px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-file-contract" style="font-size: 2rem; color: var(--secondary);"></i>
+                    </div>
+                    <h3 style="color: #1a1a1a; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">Open Tender
+                    </h3>
+                    <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
+                        Siap melayani kebutuhan tender untuk instansi pemerintah maupun swasta
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div
+        style="width: 100%; height: 2px; background: linear-gradient(to right, transparent, var(--secondary), transparent);">
+    </div>
+
+    <!-- Distribusi Seluruh Indonesia -->
+    <section style="padding: 80px 0; background: #fff;">
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 40px;">
+                <span class="section-tag">
+                    <i class="fas fa-truck"></i>
+                    PENGIRIMAN
+                </span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    DISTRIBUSI <span style="color: var(--secondary); font-style: italic;">SELURUH INDONESIA</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 25px; border-radius: 2px;">
+                </div>
+                <p style="color: #666; font-size: 1.05rem; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                    Kami terbukti berhasil melakukan distribusi dari Aceh hingga Papua. Kami memperkuat jaringan
+                    distribusi menggunakan jasa ekspedisi terpercaya J&T Kargo, JNE, J&T, dll. Paket Anda akan sampai
+                    dengan aman dan tepat waktu.
+                </p>
+            </div>
+
+            <!-- Image -->
+            <div style="text-align: center;">
+                <div style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.12); max-width: 850px; margin: 0 auto; transition: all 0.4s ease;"
+                    onmouseenter="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 60px rgba(0,0,0,0.2)';"
+                    onmouseleave="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 40px rgba(0,0,0,0.12) Aidan';">
+                    <img src="images/about/paket jnt kargo.jpg" alt="Distribusi J&T Kargo Seluruh Indonesia"
+                        loading="lazy" style="width: 100%; height: auto; display: block; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div
+        style="width: 100%; height: 2px; background: linear-gradient(to right, transparent, var(--secondary), transparent);">
+    </div>
+
+    <!-- Testimoni Section - Image Carousel -->
+    <section class="testimonials-modern" id="testimoni" style="padding: 80px 0; background: #fff;">
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span class="section-tag">
+                    <i class="fas fa-comments"></i>
+                    TESTIMONI
+                </span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    HASIL <span style="color: var(--secondary); font-style: italic;">PRODUKSI</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 25px; border-radius: 2px;">
+                </div>
+                <p style="color: #666; font-size: 1.05rem; max-width: 600px; margin: 0 auto; line-height: 1.7;">
+                    Kami terus berupaya untuk meningkatkan layanan dan kualitas produk.<br>
+                    Kepuasan pelanggan adalah yang utama bagi kami.
+                </p>
+            </div>
+
+            <!-- Image Carousel -->
+            <div id="testiCarousel" style="position: relative; overflow: hidden; padding: 0;">
+                <!-- Arrow Left -->
+                <button id="testiPrev"
+                    style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--secondary); background: rgba(255,255,255,0.8); color: var(--secondary); font-size: 1.2rem; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1); backdrop-filter: blur(5px);">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <!-- Images Track -->
+                <div id="testiTrack"
+                    style="display: flex; gap: 20px; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; white-space: nowrap;">
+                    <div
+                        style="min-width: calc(33.333333% - 13.333333px); flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <img src="images/testimonials/testi 1.jpeg" alt="Produksi 1" loading="lazy"
+                            style="width: 100%; height: 320px; object-fit: cover; display: block;">
+                    </div>
+                    <div
+                        style="min-width: calc(33.333333% - 13.333333px); flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <img src="images/testimonials/testi 2.jpeg" alt="Produksi 2" loading="lazy"
+                            style="width: 100%; height: 320px; object-fit: cover; display: block;">
+                    </div>
+                    <div
+                        style="min-width: calc(33.333333% - 13.333333px); flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <img src="images/testimonials/testi 3.jpeg" alt="Produksi 3" loading="lazy"
+                            style="width: 100%; height: 320px; object-fit: cover; display: block;">
+                    </div>
+                    <div
+                        style="min-width: calc(33.333333% - 13.333333px); flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <img src="images/testimonials/testi 4.jpeg" alt="Produksi 4" loading="lazy"
+                            style="width: 100%; height: 320px; object-fit: cover; display: block;">
+                    </div>
+                    <div
+                        style="min-width: calc(33.333333% - 13.333333px); flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <img src="images/testimonials/testi 5.jpeg" alt="Produksi 5" loading="lazy"
+                            style="width: 100%; height: 320px; object-fit: cover; display: block;">
+                    </div>
+                    <div
+                        style="min-width: calc(33.333333% - 13.333333px); flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <img src="images/testimonials/testi 6.jpeg" alt="Produksi 6" loading="lazy"
+                            style="width: 100%; height: 320px; object-fit: cover; display: block;">
+                    </div>
+                </div>
+
+                <!-- Arrow Right -->
+                <button id="testiNext"
+                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--secondary); background: rgba(255,255,255,0.8); color: var(--secondary); font-size: 1.2rem; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1); backdrop-filter: blur(5px);">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Carousel Script -->
+    <script>
+        (function () {
+            const carousel = document.getElementById('testiCarousel');
+            const track = document.getElementById('testiTrack');
+            const prevBtn = document.getElementById('testiPrev');
+            const nextBtn = document.getElementById('testiNext');
+            let currentIndex = 0;
+            const totalItems = track.children.length;
+            const visibleItems = 3;
+            const maxIndex = totalItems - visibleItems;
+            let autoSlideTimer;
+
+            function updateCarousel() {
+                const gap = 20;
+                const itemWidth = track.children[0].getBoundingClientRect().width + gap;
+                track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+            }
+
+            function nextSlide() {
+                if (currentIndex < maxIndex) {
+                    currentIndex++;
+                } else {
+                    currentIndex = 0;
+                }
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                } else {
+                    currentIndex = maxIndex;
+                }
+                updateCarousel();
+            }
+
+            function startAutoSlide() {
+                stopAutoSlide();
+                autoSlideTimer = setInterval(nextSlide, 2000);
+            }
+
+            function stopAutoSlide() {
+                if (autoSlideTimer) clearInterval(autoSlideTimer);
+            }
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                startAutoSlide();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                startAutoSlide();
+            });
+
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+
+            // Hover effects for arrows
+            [prevBtn, nextBtn].forEach(btn => {
+                btn.addEventListener('mouseenter', function () {
+                    this.style.background = 'var(--secondary)';
+                    this.style.color = '#fff';
+                });
+                btn.addEventListener('mouseleave', function () {
+                    this.style.background = 'rgba(255,255,255,0.8)';
+                    this.style.color = 'var(--secondary)';
+                });
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', updateCarousel);
+
+            // Initial play
+            startAutoSlide();
+        })();
+    </script>
+
+    <!-- Galeri Produksi Section -->
+    <section class="production-gallery" id="gallery" style="padding: 80px 0; background: #fdfdfd;">
+        <style>
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .gallery-card {
+                cursor: pointer;
+                position: relative;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+                height: 250px;
+                transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+
+            .gallery-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.6s ease;
+            }
+
+            .gallery-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 20px;
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+                color: #fff !important;
+                transform: translateY(20px);
+                opacity: 0;
+                transition: all 0.4s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                height: 60%;
+            }
+
+            .gallery-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            }
+
+            .gallery-card:hover img {
+                transform: scale(1.15);
+            }
+
+            .gallery-card:hover .gallery-overlay {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .gallery-overlay h4 {
+                color: #fff !important;
+                font-size: 1.1rem;
+                margin-bottom: 5px;
+                font-family: 'Playfair Display', serif;
+                font-weight: 700;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                letter-spacing: 0.5px;
+            }
+
+            .gallery-overlay p {
+                color: rgba(255, 255, 255, 0.9) !important;
+                font-size: 0.85rem;
+                margin: 0;
+                line-height: 1.4;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            }
+
+            /* Responsive */
+            @media (max-width: 992px) {
+                .gallery-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 576px) {
+                .gallery-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span class="section-tag">
+                    <i class="fas fa-images"></i>
+                    GALERI AKTIVITAS
+                </span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    GALERI <span style="color: var(--secondary); font-style: italic;">PRODUKSI</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 25px; border-radius: 2px;">
+                </div>
+                <p style="color: #666; font-size: 1.05rem; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                    Dokumentasi kegiatan produksi dan operasional sehari-hari di Sinar Jaya Konveksi.
+                </p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Item 1: Bordir -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/bordir kedua.jpeg" alt="Bordir Komputer" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Detail Bordir Komputer</h4>
+                        <p>Teknologi bordir otomatis presisi tinggi</p>
+                    </div>
+                </div>
+                <!-- Item 2: Sablon -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/sablon plastisol.jpeg" alt="Sablon Plastisol" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Sablon Plastisol</h4>
+                        <p>Warna tajam dan sablon tahan lama</p>
+                    </div>
+                </div>
+                <!-- Item 3: Jahit -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/proses-jahit-new.jpeg" alt="Proses Jahit" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Proses Penjahitan</h4>
+                        <p>Dikerjakan oleh tenaga ahli profesional</p>
+                    </div>
+                </div>
+                <!-- Item 4: QC -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/quality-control.jpeg" alt="Quality Control" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Quality Control</h4>
+                        <p>Pengecekan detail standar mutu premium</p>
+                    </div>
+                </div>
+                <!-- Item 5: Cutting -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/pengukuran-kain.jpeg" alt="Proses Cutting" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Potong Bahan</h4>
+                        <p>Pemotongan kain sesuai pola presisi</p>
+                    </div>
+                </div>
+
+                <!-- Item 7: Warehouse -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/gudang-bahan.jpeg" alt="Gudang Kain" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Gudang Bahan</h4>
+                        <p>Stok kain berkualitas pilihan</p>
+                    </div>
+                </div>
+                <!-- Item 8: Ironing -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/detail produk/galeri detail/gambar mesin heat press.png" alt="Steam Iron"
+                        loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Finishing Steam</h4>
+                        <p>Penyetrikaan uap agar rapi sempurna</p>
+                    </div>
+                </div>
+                <!-- Item 9: Packing -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/proses-packing.jpeg" alt="Packing" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Proses Packing</h4>
+                        <p>Pengemasan aman untuk pengiriman jauh</p>
+                    </div>
+                </div>
+                <!-- Item 10: Pattern -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/pembuatan-pola.jpeg" alt="Pattern Making" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Pembuatan Pola</h4>
+                        <p>Perancangan desain sesuai keinginan</p>
+                    </div>
+                </div>
+                <!-- Item 11: Finishing -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/hasil-final.jpeg" alt="Hasil Final" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Hasil Final</h4>
+                        <p>Produk siap dikirim ke konsumen</p>
+                    </div>
+                </div>
+                <!-- Item 12: Shipping -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/paket jnt kargo.jpg" alt="Delivery" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Pengiriman Barang</h4>
+                        <p>Mitra logistik terpercaya ke seluruh Indonesia</p>
+                    </div>
+                </div>
+
+                <!-- Item 14: Workshop -->
+                <div class="gallery-card" onclick="openLightbox(this)">
+                    <img src="images/about/suasana-konveksi.jpeg" alt="Workshop View" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Area Workshop</h4>
+                        <p>Suasana ruang produksi yang bersih dan nyaman</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div
+        style="width: 100%; height: 2px; background: linear-gradient(to right, transparent, var(--secondary), transparent);">
+    </div>
+
+    <!-- Client Trust Section -->
+    <section class="clients-section"
+        style="padding: 80px 0; background: #fff; border-top: 1px solid #eee; overflow: hidden;">
+        <style>
+            .clients-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .logo-slider {
+                display: flex;
+                align-items: center;
+                gap: 60px;
+                width: max-content;
+                animation: scrollLeft 40s linear infinite;
+            }
+
+            .logo-item {
+                flex-shrink: 0;
+                width: 140px;
+                filter: grayscale(100%);
+                opacity: 0.5;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+            .logo-item img {
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+                max-height: 80px;
+            }
+
+            .logo-item:hover,
+            .logo-item.active {
+                filter: grayscale(0%);
+                opacity: 1;
+                transform: scale(1.1);
+            }
+
+            @keyframes scrollLeft {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(calc(-140px * 14 - 60px * 14));
+                }
+            }
+
+            .slider-wrapper:hover .logo-slider {
+                animation-play-state: paused;
+            }
+        </style>
+
+        <div class="clients-container">
+            <!-- Header Client -->
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-badge"
+                    style="background: #fdf5e6; color: var(--secondary); padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; display: inline-block; margin-bottom: 15px;">
+                    <i class="fas fa-handshake"></i> CLIENT KAMI
+                </span>
+                <h2
+                    style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">
+                    DIPERCAYA OLEH <span style="color: var(--secondary); font-style: italic;">BERBAGAI INSTANSI</span>
+                </h2>
+                <div
+                    style="width: 60px; height: 4px; background: var(--secondary); margin: 0 auto 25px; border-radius: 2px;">
+                </div>
+                <p style="color: #666; font-size: 1.05rem; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                    Kami telah dipercaya berbagai instansi ternama mulai dari Perusahaan, Perguruan Tinggi, Sekolah,
+                    UMKM, dan Organisasi lainnya.
+                </p>
+            </div>
+
+            <!-- Slider Wrapper -->
+            <div class="slider-wrapper" style="overflow: hidden; width: 100%; padding: 20px 0;">
+                <div class="logo-slider">
+                    <!-- Original Sets -->
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo bumn.png" alt="Logo BUMN"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo iain bangka belitung.jpg" alt="IAIN Bangka Belitung"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo kpu.jpg" alt="KPU"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo laziz mu jateng.png" alt="LazisMu"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo madrasah kudus.jpg" alt="Madrasah"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo pamapersada.jpg" alt="Pamapersada"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo pertamina.png" alt="Pertamina"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo ppsd sunan drajad.png" alt="Sunan Drajad"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo pt handal.jpg" alt="PT Handal"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo smkn 1 blora.png" alt="SMKN 1 Blora"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo smkn 1 linggang bigung.png" alt="SMKN 1 Linggang Bigung">
+                    </div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo uin kudus.png" alt="UIN Kudus"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo umk.png" alt="UMK"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo untidar.jpg" alt="Untidar"></div>
+
+                    <!-- Duplicate for infinite effect -->
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo bumn.png" alt="Logo BUMN"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo iain bangka belitung.jpg" alt="IAIN Bangka Belitung"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo kpu.jpg" alt="KPU"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo laziz mu jateng.png" alt="LazisMu"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo madrasah kudus.jpg" alt="Madrasah"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo pamapersada.jpg" alt="Pamapersada"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo pertamina.png" alt="Pertamina"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo ppsd sunan drajad.png" alt="Sunan Drajad"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo pt handal.jpg" alt="PT Handal"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo smkn 1 blora.png" alt="SMKN 1 Blora"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo smkn 1 linggang bigung.png" alt="SMKN 1 Linggang Bigung">
+                    </div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo uin kudus.png" alt="UIN Kudus"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo umk.png" alt="UMK"></div>
+                    <div class="logo-item" onclick="this.classList.toggle('active')"><img
+                            src="images/logo instansi/logo untidar.jpg" alt="Untidar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Custom Lightbox -->
+    <div id="galleryLightbox"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+        <button onclick="closeLightbox()"
+            style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer;">&times;</button>
+        <div style="max-width: 90%; max-height: 90%; position: relative; text-align: center;">
+            <img id="lightboxImg" src=""
+                style="max-width: 100%; max-height: 80vh; border-radius: 8px; box-shadow: 0 0 30px rgba(0,0,0,0.5);">
+            <div id="lightboxCaption"
+                style="color: #fff; margin-top: 15px; font-size: 1.1rem; font-family: 'Playfair Display', serif;"></div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const caption = element.querySelector('h4').innerText;
+            const desc = element.querySelector('p').innerText;
+
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxCaption').innerHTML = `<strong>${caption}</strong><br><span style="font-size: 0.9rem; opacity: 0.8;">${desc}</span>`;
+            document.getElementById('galleryLightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('galleryLightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on ESC
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Add hover interaction style via JS as it's cleaner for inline cards
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.querySelector('img').style.transform = 'scale(1.1)';
+            });
+            card.addEventListener('mouseleave', function () {
+                this.querySelector('img').style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+    <!-- Contact Section -->
+
+
+
+    <!-- Footer Modern 4 Columns -->
+    <footer id="footer" class="footer-modern">
+        <div class="footer-container">
+            <!-- Grid 4 Kolom -->
+            <div class="footer-grid-4-cols">
+                <!-- Kolom 1: Identitas -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logo.jpg" alt="Logo">
+                        <div class="logo-text">
+                            <h3>SINAR JAYA</h3>
+                            <span>KONVEKSI</span>
+                        </div>
+                    </a>
+                    <p class="brand-desc">
+                        Produsen garmen syariah modern di Kudus. Mengutamakan kualitas premium, ketepatan waktu, dan
+                        amanah dalam setiap transaksi.
+                    </p>
+                    <p class="brand-desc-real">
+                        Dukuh Salak, RT 03 / RW 05<br>
+                        Desa Padurenan, Kec. Gebog<br>
+                        Kab. Kudus, Jawa Tengah 59333
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Ikuti Kami (Social Media) -->
+                <div class="footer-col social-col">
+                    <h4 class="custom-footer-title">Ikuti Kami</h4>
+                    <div class="social-icons-minimal">
+
+                        <a href="https://www.instagram.com/sinar_jaya_konveksi_kudus/" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@sinarjayakonveksi1" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/sinarjayakonveksikudus/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 3: Tautan Terkait -->
+                <div class="footer-col links-col">
+                    <h4 class="custom-footer-title">Tautan Terkait</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="products.html">Katalog Produk</a></li>
+                        <li><a href="products.html?category=seragam-sekolah">Seragam Sekolah</a></li>
+                        <li><a href="products.html?category=seragam-kantor">Seragam Kantor</a></li>
+                        <li><a href="products.html?category=busana-muslim">Busana Muslim</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Hubungi Kami & Peta -->
+                <div class="footer-col contact-col">
+                    <h4 class="custom-footer-title">Hubungi Kami</h4>
+                    <ul class="contact-list-minimal">
+                        <li><a href="https://wa.me/6289682527190" style="color:inherit; text-decoration:none;"><i
+                                    class="fas fa-phone"></i> +62 896-8252-7190</a></li>
+                        <li><a href="mailto:maulidauli123@gmail.com" style="color:inherit; text-decoration:none;"><i
+                                    class="fas fa-envelope"></i> maulidauli123@gmail.com</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dukuh Salak, Padurenan, Kudus</li>
+                    </ul>
+
+                    <div class="footer-map-minimal">
+                        <iframe
+                            src="https://maps.google.com/maps?q=Sinar%20Jaya%20Konveksi%2C%20Padurenan%2C%20Kec.%20Gebog%2C%20Kabupaten%20Kudus%2C%20Jawa%20Tengah%2059333&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="150" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom-minimal">
+                <p>&copy; Copyright 2026 - Sinar Jaya Konveksi | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar Removed - Using separate cart.html page -->
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="orderModalClose">&times;</button>
+            <div class="modal-body">
+                <h2 style="margin-bottom: 20px; font-size: 1.5rem;"><i class="fas fa-clipboard-check"></i> Form
+                    Pemesanan</h2>
+                <form id="orderForm" class="order-form">
+                    <div class="order-summary" id="orderSummary"></div>
+                    <div class="order-form-fields" style="margin-top: 20px;">
+                        <h3 style="margin-bottom: 15px; font-size: 1.2rem;">Data Pemesan</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Nama Lengkap *</label>
+                                <input type="text" id="customerName" name="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">No. WhatsApp *</label>
+                                <input type="tel" id="customerPhone" name="customerPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Alamat Lengkap *</label>
+                            <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerCity">Kota/Kabupaten *</label>
+                                <input type="text" id="customerCity" name="customerCity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPostal">Kode Pos</label>
+                                <input type="text" id="customerPostal" name="customerPostal">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderNotes">Catatan</label>
+                            <textarea id="orderNotes" name="orderNotes" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="btn btn-outline" id="cancelOrder"
+                            style="color: #666; border-color: #ccc;">Batal</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fab fa-whatsapp"></i> Kirim Pesanan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    <button class="back-to-top" id="backToTop" title="Kembali ke atas">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Fallback Back to Top Logic
+        const btn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        btn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+    <!-- Local storage debug script removed to prevent item clearing -->
+    <script src="js/data.js?v=9"></script>
+    <script src="js/app.js?v=5"></script>
+    <script>
+        // Toggle has-items class on cart button based on cart content
+        function updateCartButtonStyle() {
+            const cart = JSON.parse(localStorage.getItem('sinarJayaCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const cartBtn = document.getElementById('cartBtn') || document.querySelector('.cart-btn');
+            const cartCount = document.querySelector('.cart-count');
+
+            if (cartBtn) {
+                if (totalItems > 0) {
+                    cartBtn.classList.add('has-items');
+                    if (cartCount) cartCount.textContent = totalItems;
+                } else {
+                    cartBtn.classList.remove('has-items');
+                    if (cartCount) cartCount.textContent = '0';
+                }
+            }
+        }
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', updateCartButtonStyle);
+        // Listen for storage changes (when cart is updated from other pages)
+        window.addEventListener('storage', updateCartButtonStyle);
+    </script>
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('[PWA] Service Worker registered'))
+                    .catch(err => console.log('[PWA] SW registration skipped'));
+            });
+        }
+    </script>
+</body>
+
+</html>

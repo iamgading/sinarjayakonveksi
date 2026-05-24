@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pesanan Berhasil - Sinar Jaya Konveksi">
+    <title>Pesanan Berhasil | Sinar Jaya Konveksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=315">
+    <link rel="stylesheet" href="css/fluid_design.css?v=315">
+    <link rel="stylesheet" href="css/header-clean.css?v=315">
+    <link rel="stylesheet" href="css/checkout-futuristic.css?v=324">
+    <link rel="stylesheet" href="css/footer.css?v=323">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-light" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Logo Sinar Jaya Konveksi"
+                    style="height: 40px; width: auto; border-radius: 8px; margin-right: 12px;">
+                <span>Sinar Jaya Konveksi</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <section class="confirmation-section">
+        <div class="container">
+            <!-- Progress Steps -->
+            <div class="checkout-progress">
+                <div class="progress-step completed">
+                    <div class="step-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <span>Keranjang</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step completed">
+                    <div class="step-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span>Alamat</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step completed">
+                    <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                    <span>Pembayaran</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step active">
+                    <div class="step-icon"><i class="fas fa-check"></i></div>
+                    <span>Selesai</span>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-banner">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1>Terima Kasih!</h1>
+                <p>Pesanan Anda telah berhasil dibuat</p>
+            </div>
+
+            <!-- Order Info Card -->
+            <div class="confirmation-card">
+                <div class="order-info-header">
+                    <div class="order-number">
+                        <span>No. Pesanan</span>
+                        <h2 id="orderNumber">#SJ-20260124-0001</h2>
+                    </div>
+                    <div class="order-date">
+                        <span>Tanggal Pesanan</span>
+                        <p id="orderDate">24 Januari 2026, 14:30 WIB</p>
+                    </div>
+                </div>
+
+                <div class="order-status">
+                    <div class="status-badge pending">
+                        <i class="fas fa-clock"></i> Menunggu Pembayaran
+                    </div>
+                </div>
+
+                <!-- Payment Instructions -->
+                <div class="payment-instructions">
+                    <h3><i class="fas fa-info-circle"></i> Instruksi Pembayaran</h3>
+
+                    <div class="bank-info">
+                        <div class="bank-logo">
+                            <img src="https://via.placeholder.com/80x40?text=BCA" alt="Bank BCA" id="bankLogo">
+                        </div>
+                        <div class="bank-details">
+                            <p class="bank-name" id="bankName">Bank BCA</p>
+                            <p class="account-number" id="accountNumber">1234567890</p>
+                            <p class="account-name">a.n. Sinar Jaya Konveksi</p>
+                            <button class="btn-copy" onclick="copyAccountNumber()">
+                                <i class="fas fa-copy"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="amount-to-pay">
+                        <span>Total yang harus dibayar:</span>
+                        <h2 id="totalAmount">Rp 720.000</h2>
+                        <button class="btn-copy" onclick="copyAmount()">
+                            <i class="fas fa-copy"></i> Salin Nominal
+                        </button>
+                    </div>
+
+                    <div class="payment-deadline">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Batas Waktu Pembayaran:</strong>
+                            <p id="paymentDeadline">25 Januari 2026, 14:30 WIB (24 jam)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Proof (Restored) -->
+                <div class="upload-proof" style="margin-top: 30px; border-top: 1px dashed #e2e8f0; padding-top: 25px;">
+                    <h3><i class="fas fa-upload"></i> Upload Bukti Transfer</h3>
+                    <p style="margin-bottom: 15px; color: #64748b;">Silakan pilih foto bukti transfer Anda di sini.</p>
+
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="proofUpload" accept="image/*" hidden>
+                        <div class="upload-placeholder" onclick="document.getElementById('proofUpload').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Klik untuk upload foto</span>
+                            <small>JPG, PNG (Max 5MB)</small>
+                        </div>
+                        <div class="upload-preview" id="uploadPreview" style="display: none;">
+                            <img src="" alt="Preview" id="previewImage">
+                            <button class="btn-remove" onclick="removeUpload()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info Removed -->
+            </div>
+
+            <!-- Order Details Card -->
+            <div class="confirmation-card order-details-card">
+                <h3><i class="fas fa-box"></i> Detail Pesanan</h3>
+
+                <div class="order-products" id="orderProducts">
+                    <!-- Products loaded via JS -->
+                </div>
+
+                <div class="order-summary-confirmation">
+                    <div class="summary-row">
+                        <span>Subtotal Produk</span>
+                        <span id="confirmSubtotal">Rp 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ongkos Kirim</span>
+                        <span id="confirmShipping">Gratis</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Biaya Layanan</span>
+                        <span id="confirmService">Rp 5.000</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row total">
+                        <span>Total Pembayaran</span>
+                        <span id="confirmTotal">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="shipping-info-confirmation">
+                    <h4><i class="fas fa-truck"></i> Informasi Pengiriman</h4>
+                    <p><strong id="confirmRecipient">Nama Penerima</strong></p>
+                    <p id="confirmAddress">Alamat lengkap...</p>
+                    <p id="confirmCourier">JNE Regular (Est. 2-3 hari)</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="confirmation-actions">
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-home"></i> Kembali ke Beranda
+                </a>
+                <button class="btn btn-primary" id="finalConfirmationBtn">
+                    <i class="fab fa-whatsapp"></i> Kirim Bukti Pembayaran
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Modern 4 Columns -->
+    <footer id="footer" class="footer-modern">
+        <div class="footer-container">
+            <!-- Grid 4 Kolom -->
+            <div class="footer-grid-4-cols">
+
+                <!-- Kolom 1: Identitas -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logo.jpg" alt="Logo">
+                        <div class="logo-text">
+                            <h3>SINAR JAYA</h3>
+                            <span>KONVEKSI</span>
+                        </div>
+                    </a>
+                    <p class="brand-desc">
+                        Produsen garmen syariah modern di Kudus. Mengutamakan kualitas premium, ketepatan waktu, dan
+                        amanah dalam setiap transaksi.
+                    </p>
+                    <p class="brand-desc-real">
+                        Dukuh Salak, RT 03 / RW 05<br>
+                        Desa Padurenan, Kec. Gebog<br>
+                        Kab. Kudus, Jawa Tengah 59333
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Ikuti Kami (Social Media) -->
+                <div class="footer-col social-col">
+                    <h4 class="custom-footer-title">Ikuti Kami</h4>
+                    <div class="social-icons-minimal">
+
+                        <a href="https://www.instagram.com/sinar_jaya_konveksi_kudus/" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@sinarjayakonveksi1" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/sinarjayakonveksikudus/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 3: Tautan Terkait -->
+                <div class="footer-col links-col">
+                    <h4 class="custom-footer-title">Tautan Terkait</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="products.html">Katalog Produk</a></li>
+                        <li><a href="products.html?category=seragam-sekolah">Seragam Sekolah</a></li>
+                        <li><a href="products.html?category=seragam-kantor">Seragam Kantor</a></li>
+                        <li><a href="products.html?category=busana-muslim">Busana Muslim</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Hubungi Kami & Peta -->
+                <div class="footer-col contact-col">
+                    <h4 class="custom-footer-title">Hubungi Kami</h4>
+                    <ul class="contact-list-minimal">
+                        <li><a href="https://wa.me/6289682527190" style="color:inherit; text-decoration:none;"><i
+                                    class="fas fa-phone"></i> +62 896-8252-7190</a></li>
+                        <li><a href="mailto:maulidauli123@gmail.com" style="color:inherit; text-decoration:none;"><i
+                                    class="fas fa-envelope"></i> maulidauli123@gmail.com</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dukuh Salak, Padurenan, Kudus</li>
+                    </ul>
+
+                    <div class="footer-map-minimal">
+                        <iframe
+                            src="https://maps.google.com/maps?q=Sinar%20Jaya%20Konveksi%2C%20Padurenan%2C%20Kec.%20Gebog%2C%20Kabupaten%20Kudus%2C%20Jawa%20Tengah%2059333&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="150" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom-minimal">
+                <p>&copy; Copyright 2026 - Sinar Jaya Konveksi | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="js/data.js?v=9"></script>
+    <script src="js/confirmation.js?v=2"></script>
+</body>
+
+</html>

@@ -1,0 +1,790 @@
+/* ========================================
+   HERO FUTURISTIC STYLES
+   Sinar Jaya Konveksi
+   ======================================== */
+
+/* Main Hero Section */
+.hero-futuristic {
+    position: relative;
+    min-height: 100vh;
+    background: url('../images/hero-image.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Dark Overlay with Gradient */
+.hero-futuristic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rgba(10, 31, 26, 0.95) 0%,
+            rgba(30, 77, 64, 0.85) 50%,
+            rgba(10, 31, 26, 0.90) 100%);
+    z-index: 1;
+}
+
+/* Geometric Pattern */
+.hero-futuristic::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(197, 160, 89, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.08) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: 1;
+    opacity: 0.6;
+}
+
+/* Floating Background Elements */
+.hero-bg-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(197, 160, 89, 0.2), rgba(197, 160, 89, 0.05));
+    animation: float 8s ease-in-out infinite;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -50px;
+    left: -50px;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    left: 30%;
+    animation-delay: 4s;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+}
+
+.orb-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(197, 160, 89, 0.3);
+    top: 20%;
+    right: 10%;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.orb-2 {
+    width: 200px;
+    height: 200px;
+    background: rgba(30, 77, 64, 0.4);
+    bottom: 20%;
+    left: 5%;
+    animation: pulse 5s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.5;
+    }
+}
+
+/* Hero Wrapper */
+.hero-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: 100px 0 50px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Hero Grid */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* ========================================
+   LEFT CONTENT
+   ======================================== */
+.hero-main-content {
+    max-width: 680px;
+}
+
+/* Futuristic Badge */
+.hero-badge-futuristic {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    animation: slideInDown 0.8s ease-out;
+}
+
+.hero-badge-futuristic i {
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.hero-badge-futuristic span {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.badge-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Title */
+.hero-title-futuristic {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    animation: slideInUp 0.8s ease-out 0.2s both;
+}
+
+.title-line {
+    display: block;
+    color: #ffffff;
+    font-size: 2.8rem;
+    margin-bottom: 5px;
+}
+
+.title-highlight {
+    display: block;
+}
+
+.gradient-glow {
+    background: linear-gradient(135deg, #c5a059, #e8c872, #c5a059);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 3.8rem;
+    position: relative;
+}
+
+.gradient-glow::after {
+    content: 'Syariah';
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: linear-gradient(135deg, #c5a059, #e8c872, #c5a059);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(20px);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.title-accent {
+    display: block;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 2.5rem;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tagline */
+.hero-tagline {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--secondary);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    animation: slideInUp 0.8s ease-out 0.4s both;
+}
+
+.tagline-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: rgba(197, 160, 89, 0.2);
+    border-radius: 50%;
+    font-size: 0.8rem;
+}
+
+/* Description */
+.hero-desc-futuristic {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 550px;
+    animation: slideInUp 0.8s ease-out 0.5s both;
+}
+
+.hero-desc-futuristic strong {
+    color: var(--secondary);
+}
+
+/* ========================================
+   CTA BUTTONS
+   ======================================== */
+.hero-cta-group {
+    display: flex;
+    gap: 20px;
+    animation: slideInUp 0.8s ease-out 0.6s both;
+}
+
+.cta-primary,
+.cta-secondary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-primary {
+    background: linear-gradient(135deg, var(--secondary), #d4b06a);
+    color: var(--primary);
+    box-shadow: 0 10px 40px rgba(197, 160, 89, 0.4);
+}
+
+.cta-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: 0.5s;
+}
+
+.cta-primary:hover::before {
+    left: 100%;
+}
+
+.cta-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(197, 160, 89, 0.5);
+}
+
+.cta-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--secondary);
+    transform: translateY(-5px);
+}
+
+.cta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.cta-primary .cta-icon {
+    background: rgba(30, 77, 64, 0.2);
+}
+
+.cta-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.cta-label {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.cta-arrow {
+    margin-left: auto;
+    transition: transform 0.3s;
+}
+
+.cta-primary:hover .cta-arrow {
+    transform: translateX(5px);
+}
+
+/* ========================================
+   RIGHT SIDE - STATS PANEL
+   ======================================== */
+.hero-stats-panel {
+    animation: slideInRight 0.8s ease-out 0.4s both;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.stats-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat-item-futuristic {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+.stat-item-futuristic:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: rgba(197, 160, 89, 0.3);
+}
+
+.stat-item-futuristic.highlight {
+    background: linear-gradient(135deg, rgba(197, 160, 89, 0.2), rgba(197, 160, 89, 0.05));
+    border-color: rgba(197, 160, 89, 0.3);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--secondary), #d4b06a);
+    border-radius: 12px;
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.stat-num sup {
+    font-size: 1rem;
+    color: var(--secondary);
+}
+
+.stat-txt {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Quick Features */
+.quick-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.feature-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.feature-chip:hover {
+    background: rgba(197, 160, 89, 0.15);
+    border-color: rgba(197, 160, 89, 0.3);
+}
+
+.feature-chip i {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   SCROLL INDICATOR
+   ======================================== */
+/* ========================================
+   SCROLL INDICATOR (MINIMAL)
+   ======================================== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInUp 1s ease-out 1s both;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.scroll-arrow-box {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    animation: floatArrow 2s ease-in-out infinite;
+}
+
+.scroll-indicator:hover .scroll-arrow-box {
+    background: var(--secondary);
+    color: var(--primary);
+    border-color: var(--secondary);
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+    transform: translateY(5px);
+    /* Move down slightly on hover */
+}
+
+@keyframes floatArrow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes arrowBounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(5px);
+    }
+
+    60% {
+        transform: translateY(3px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1200px) {
+    .hero-title-futuristic {
+        font-size: 3.5rem;
+    }
+
+    .title-line {
+        font-size: 3rem;
+    }
+
+    .gradient-glow {
+        font-size: 4rem;
+    }
+
+    .title-accent {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        text-align: center;
+    }
+
+    .hero-main-content {
+        max-width: 100%;
+    }
+
+    .hero-badge-futuristic {
+        justify-content: center;
+    }
+
+    .hero-tagline {
+        justify-content: center;
+    }
+
+    .hero-desc-futuristic {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-cta-group {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-stats-panel {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .quick-features {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-wrapper {
+        padding: 120px 0 80px;
+    }
+
+    .hero-title-futuristic {
+        font-size: 2.5rem;
+    }
+
+    .title-line {
+        font-size: 2.2rem;
+    }
+
+    .gradient-glow {
+        font-size: 3rem;
+    }
+
+    .title-accent {
+        font-size: 1.6rem;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-desc-futuristic {
+        font-size: 1rem;
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    .stats-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .stat-item-futuristic {
+        padding: 15px;
+    }
+
+    .scroll-indicator {
+        bottom: 25px;
+    }
+
+    .floating-shape {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title-futuristic {
+        font-size: 2rem;
+    }
+
+    .title-line {
+        font-size: 1.8rem;
+    }
+
+    .gradient-glow {
+        font-size: 2.5rem;
+    }
+
+    .title-accent {
+        font-size: 1.4rem;
+    }
+
+    .hero-badge-futuristic {
+        padding: 10px 18px;
+        font-size: 0.8rem;
+    }
+
+    .feature-chip {
+        font-size: 0.75rem;
+        padding: 8px 14px;
+    }
+}

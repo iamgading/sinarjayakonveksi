@@ -1,0 +1,24 @@
+{
+  "name": "website-sinar-jaya-konveksi",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "docx": "^9.6.1",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "puppeteer": "^24.38.0",
+    "sqlite3": "^5.1.7",
+    "uuid": "^13.0.0"
+  }
+}

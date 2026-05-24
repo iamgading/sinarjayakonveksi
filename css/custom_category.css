@@ -1,0 +1,198 @@
+/* ============================================
+   CATEGORY CARDS - Premium Design
+   ============================================ */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+@media (max-width: 992px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Category Card */
+.category-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.category-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 60px rgba(30, 77, 64, 0.15);
+}
+
+/* Category Image Section */
+.category-image {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(135deg, var(--primary) 0%, #2d6a5a 100%);
+    overflow: hidden;
+}
+
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1.1);
+}
+
+.category-image.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Category Overlay with Icon */
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(30, 77, 64, 0.9), rgba(30, 77, 64, 0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.category-card:hover .category-overlay {
+    opacity: 1;
+}
+
+.category-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1);
+}
+
+/* Fallback icon when no image */
+.category-image.no-image .category-overlay {
+    opacity: 1;
+    background: linear-gradient(135deg, var(--primary) 0%, #2d6a5a 100%);
+}
+
+/* Category Content */
+.category-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.category-content h3 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.category-desc {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 0;
+}
+
+/* Category Features List */
+.category-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px 0;
+    flex-grow: 1;
+}
+
+.category-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: rgba(30, 77, 64, 0.03);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.category-features li:hover {
+    background: rgba(30, 77, 64, 0.08);
+    transform: translateX(5px);
+}
+
+.category-features li i {
+    color: var(--secondary);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* Category Button */
+.category-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 14px 24px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.category-btn i {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-btn i {
+    transform: translateX(5px);
+}
+
+/* Animation Classes */
+.category-card.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.category-card.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.5, 0, 0, 1);
+}

@@ -1,0 +1,732 @@
+/* ========================================
+   FOOTER STYLES - Sinar Jaya Konveksi
+   ======================================== */
+
+/* Footer Main Container */
+.footer {
+    background: linear-gradient(135deg, #0d2821 0%, #112d26 50%, #0a1f1a 100%);
+    border-top: 4px solid var(--secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative Pattern Overlay */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+/* Footer Main Grid */
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+    gap: 50px;
+    padding: 80px 0 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   BRAND SECTION
+   ======================================== */
+.footer-brand-section {
+    padding-right: 30px;
+}
+
+.footer-logo-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    text-decoration: none;
+}
+
+.footer-logo-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--secondary) 0%, #d4b06a 100%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary);
+    box-shadow: 0 8px 25px rgba(197, 160, 89, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.footer-logo-main:hover .footer-logo-icon {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.footer-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.footer-brand-tagline {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.footer-brand-desc {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.footer-trust-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.trust-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+    transition: all 0.3s ease;
+    flex: 0 0 auto;
+    min-width: 120px;
+    text-align: center;
+}
+
+.trust-badge:hover {
+    background: rgba(197, 160, 89, 0.2);
+    border-color: rgba(197, 160, 89, 0.4);
+    transform: translateY(-2px);
+}
+
+.trust-badge i {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   FOOTER TITLES
+   ======================================== */
+.footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-title i {
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+/* ========================================
+   OFFICE HOURS SECTION
+   ======================================== */
+.office-hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.hour-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.hour-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(5px);
+}
+
+.hour-item .day {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.hour-item .time {
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.hour-item.closed {
+    background: rgba(220, 53, 69, 0.1);
+    border-color: rgba(220, 53, 69, 0.2);
+}
+
+.hour-item.closed .time {
+    color: #f87171;
+}
+
+.footer-cta {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.footer-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: #ffffff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.35);
+    letter-spacing: 0.5px;
+    width: 100%;
+    max-width: 220px;
+}
+
+.footer-wa-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+}
+
+.footer-wa-btn i {
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   SOCIAL MEDIA SECTION
+   ======================================== */
+.social-desc {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.social-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 52px;
+}
+
+.social-card i {
+    font-size: 1.3rem;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.social-card span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    flex-grow: 1;
+}
+
+/* Instagram */
+.social-card.instagram {
+    background: linear-gradient(135deg, rgba(131, 58, 180, 0.15) 0%, rgba(253, 29, 29, 0.15) 100%);
+    border-color: rgba(225, 48, 108, 0.3);
+}
+
+.social-card.instagram i {
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.social-card.instagram:hover {
+    background: linear-gradient(135deg, rgba(131, 58, 180, 0.25) 0%, rgba(253, 29, 29, 0.25) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(225, 48, 108, 0.25);
+}
+
+/* TikTok */
+.social-card.tiktok {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.social-card.tiktok i {
+    color: #ffffff;
+}
+
+.social-card.tiktok:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Facebook */
+.social-card.facebook {
+    background: rgba(24, 119, 242, 0.15);
+    border-color: rgba(24, 119, 242, 0.3);
+}
+
+.social-card.facebook i {
+    color: #1877f2;
+}
+
+.social-card.facebook:hover {
+    background: rgba(24, 119, 242, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(24, 119, 242, 0.25);
+}
+
+/* WhatsApp */
+.social-card.whatsapp {
+    background: rgba(37, 211, 102, 0.15);
+    border-color: rgba(37, 211, 102, 0.3);
+}
+
+.social-card.whatsapp i {
+    color: #25d366;
+}
+
+.social-card.whatsapp:hover {
+    background: rgba(37, 211, 102, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+}
+
+/* ========================================
+   LOCATION SECTION
+   ======================================== */
+.address-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.address-text {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.address-text strong {
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.directions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 16px;
+    background: rgba(197, 160, 89, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.directions-btn:hover {
+    background: rgba(197, 160, 89, 0.2);
+    color: #d4b06a;
+}
+
+.footer-map {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.footer-map iframe {
+    display: block;
+}
+
+/* ========================================
+   FOOTER BOTTOM
+   ======================================== */
+.footer-bottom-new {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.footer-bottom-new p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    margin: 0;
+    text-align: center;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-nav a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-nav a:hover {
+    color: var(--primary);
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.made-with {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+
+.made-with i {
+    color: #ef4444;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   RESPONSIVE STYLES
+   ======================================== */
+@media (max-width: 480px) {
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-trust-badges {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hour-item {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .footer-nav {
+        gap: 15px;
+    }
+}
+
+/* ========================================
+   NEW MODERN FOOTER (4 COLUMNS) - USER REF
+   ======================================== */
+/* ========================================
+   NEW MODERN FOOTER (4 COLUMNS) - USER REF
+   ======================================== */
+.footer-modern {
+    background-color: #0b201a;
+    /* Flat Dark Green solid */
+    color: #ffffff;
+    padding: 0;
+    font-family: 'Lato', sans-serif;
+    border-top: 4px solid var(--secondary);
+    font-size: 14px;
+    margin-bottom: -1px;
+    /* Remove visible white gap line */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 20px 10px;
+    /* Padding atas 35px, Bawah 10px (sangat rapat) */
+}
+
+.footer-grid-4-cols {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1fr 1.5fr;
+    gap: 30px;
+    margin-bottom: 5px;
+    /* Margin bottom hampir nol agar nempel copyright */
+}
+
+/* Col 1: Brand */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+.footer-logo img {
+    height: 48px;
+    /* Logo sedikit lebih kecil */
+    width: auto;
+    border-radius: 6px;
+}
+
+.footer-logo .logo-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.footer-logo .logo-text span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--secondary);
+    text-transform: uppercase;
+}
+
+.brand-desc {
+    color: #cccccc;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    max-width: 300px;
+}
+
+.brand-desc-real {
+    color: #bbbbbb;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    /* Hapus garis pemisah kecil */
+}
+
+/* Titles */
+/* Titles */
+.custom-footer-title {
+    font-size: 16px;
+    /* Font size standar heading */
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    padding-bottom: 0;
+    text-transform: capitalize;
+}
+
+/* Col 2: Social Icons Minimal (No Background, Just Icon) */
+.social-icons-minimal {
+    display: flex;
+    gap: 20px;
+    /* Jarak antar icon lebih lega */
+}
+
+.social-icons-minimal a {
+    width: auto;
+    height: auto;
+    display: inline-block;
+    background: none;
+    /* Hapus background */
+    color: #fff;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    font-size: 18px;
+    /* Ukuran icon */
+    text-decoration: none;
+    border: none;
+    opacity: 0.9;
+}
+
+.social-icons-minimal a:hover {
+    background: none;
+    color: var(--secondary);
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+/* Col 3: Links List */
+/* Col 3: Links List */
+.footer-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links-list li {
+    margin-bottom: 10px;
+    /* Lebih rapat */
+}
+
+.footer-links-list li a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 13.5px;
+    /* Font kecil */
+    display: inline-block;
+}
+
+.footer-links-list li a:hover {
+    color: var(--secondary);
+    transform: translateX(3px);
+}
+
+/* Col 4: Contact & Maps */
+.contact-list-minimal {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list-minimal li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #cccccc;
+    margin-bottom: 15px;
+    /* Spasi antar item */
+    font-size: 13.5px;
+    /* Font kecil */
+    line-height: 1.5;
+}
+
+.contact-list-minimal li i {
+    color: #ffffff;
+    width: 16px;
+    margin-top: 3px;
+    font-size: 14px;
+}
+
+.contact-list-minimal li a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.contact-list-minimal li a:hover {
+    color: var(--secondary);
+}
+
+/* Map Style (Fixed & Compact) */
+.footer-map-minimal {
+    display: block;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 150px;
+    /* Kembalikan ke 150px agar tombol zoom map pas */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    width: 100%;
+}
+
+.footer-map-minimal iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+    display: block;
+}
+
+/* Footer Bottom Minimal (Super Compact) */
+.footer-bottom-minimal {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    /* Garis sangat tipis/samar */
+    padding-top: 8px !important;
+    /* Padding atas minimal */
+    padding-bottom: 0px !important;
+    margin-top: 5px !important;
+    /* Jarak SUPER RAPAT dengan konten atas */
+    text-align: left;
+    display: block;
+}
+
+.footer-bottom-minimal p {
+    color: rgba(255, 255, 255, 0.35);
+    /* Warna teks lebih redup agar tidak mendominasi */
+    font-size: 11px !important;
+    /* Ukuran font DIPERKECIL */
+    line-height: normal;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer-grid-4-cols {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-grid-4-cols {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-logo,
+    .social-icons-minimal {
+        justify-content: flex-start;
+    }
+}

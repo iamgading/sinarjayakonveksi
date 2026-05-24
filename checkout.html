@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout Pesanan - Sinar Jaya Konveksi">
+    <title>Checkout | Sinar Jaya Konveksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=315">
+    <link rel="stylesheet" href="css/fluid_design.css?v=315">
+    <link rel="stylesheet" href="css/header-clean.css?v=315">
+    <link rel="stylesheet" href="css/checkout-futuristic.css?v=324">
+    <style>
+        /* Login Required Modal */
+        .login-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .login-modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .login-card {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .login-modal-overlay.active .login-card {
+            transform: scale(1);
+        }
+
+        .lock-icon {
+            width: 80px;
+            height: 80px;
+            background: #FFF5F5;
+            color: #C53030;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 20px;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #2D3748;
+            margin-bottom: 10px;
+        }
+
+        .login-desc {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-cancel-modal {
+            padding: 12px 20px;
+            border: 1px solid #CBD5E0;
+            background: white;
+            color: #4A5568;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel-modal:hover {
+            background: #F7FAFC;
+        }
+
+        .btn-login-modal {
+            padding: 12px 25px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-login-modal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Alert Modal -->
+    <div id="loginAlertModal" class="login-modal-overlay">
+        <div class="login-card">
+            <div class="lock-icon"><i class="fas fa-lock"></i></div>
+            <h3 class="login-title">Akses Terbatas</h3>
+            <p class="login-desc">Halaman Checkout khusus untuk member terdaftar. Silakan login atau daftar akun untuk
+                melanjutkan pesanan Anda dengan aman.</p>
+            <div class="btn-group">
+                <button onclick="window.location.href='index.html'" class="btn-cancel-modal">Kembali</button>
+                <button onclick="window.location.href='login.html'" class="btn-login-modal">Login Sekarang</button>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-light" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Logo Sinar Jaya Konveksi"
+                    style="height: 40px; width: auto; border-radius: 8px; margin-right: 12px;">
+                <span>Sinar Jaya Konveksi</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <!-- Progress Steps -->
+            <div class="checkout-progress">
+                <div class="progress-step completed">
+                    <div class="step-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <span>Keranjang</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step active">
+                    <div class="step-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span>Alamat</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                    <span>Pembayaran</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-icon"><i class="fas fa-check"></i></div>
+                    <span>Selesai</span>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- Main Form Column -->
+                <div class="checkout-form-column">
+                    <!-- 1. Alamat Pengiriman -->
+                    <!-- 1. Alamat Pengiriman (Form Lengkap) -->
+                    <div class="checkout-card">
+                        <div class="card-header-checkout">
+                            <h3><span class="step-number">1</span> Informasi Pengiriman</h3>
+                        </div>
+                        <div class="card-body-checkout">
+                            <form class="checkout-address-form">
+                                <!-- Grid 2 Kolom -->
+                                <div class="form-row">
+                                    <div class="form-group modern">
+                                        <label for="FullName">Nama Lengkap Penerima <span
+                                                class="required">*</span></label>
+                                        <input type="text" id="FullName" placeholder="Cth: Ahmad Fulan" required>
+                                        <i class="fas fa-user input-icon"></i>
+                                    </div>
+                                    <div class="form-group modern">
+                                        <label for="PhoneNumber">Nomor WhatsApp / Telepon <span
+                                                class="required">*</span></label>
+                                        <input type="tel" id="PhoneNumber" placeholder="Cth: 081234567890" required>
+                                        <i class="fas fa-phone input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Grid 2 Kolom (Provinsi & Kota) -->
+                                <div class="form-row">
+                                    <div class="form-group modern">
+                                        <label for="Province">Provinsi <span class="required">*</span></label>
+                                        <select id="Province" required>
+                                            <option value="" disabled selected>Pilih Provinsi</option>
+                                            <option value="Jawa Tengah">Jawa Tengah</option>
+                                            <option value="Jawa Barat">Jawa Barat</option>
+                                            <option value="Jawa Timur">Jawa Timur</option>
+                                            <option value="DKI Jakarta">DKI Jakarta</option>
+                                            <option value="Banten">Banten</option>
+                                            <option value="DIY Yogyakarta">DIY Yogyakarta</option>
+                                        </select>
+                                        <i class="fas fa-map-marker-alt input-icon"></i>
+                                    </div>
+                                    <div class="form-group modern">
+                                        <label for="City">Kota / Kabupaten <span class="required">*</span></label>
+                                        <select id="City" required>
+                                            <option value="" disabled selected>Pilih Kota/Kab</option>
+                                            <option value="Kudus">Kudus</option>
+                                            <option value="Semarang">Semarang</option>
+                                            <option value="Pati">Pati</option>
+                                            <option value="Jepara">Jepara</option>
+                                            <option value="Demak">Demak</option>
+                                        </select>
+                                        <i class="fas fa-building input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Grid 2 Kolom (Kecamatan & Kode Pos) -->
+                                <div class="form-row">
+                                    <div class="form-group modern">
+                                        <label for="District">Kecamatan <span class="required">*</span></label>
+                                        <input type="text" id="District" placeholder="Cth: Kota, Bae, Jati" required>
+                                        <i class="fas fa-map input-icon"></i>
+                                    </div>
+                                    <div class="form-group modern">
+                                        <label for="PostalCode">Kode Pos <span class="required">*</span></label>
+                                        <input type="number" id="PostalCode" placeholder="Cth: 59311" required>
+                                        <i class="fas fa-mail-bulk input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Alamat Lengkap -->
+                                <div class="form-group modern full-width">
+                                    <label for="FullAddress">Alamat Lengkap <span class="required">*</span></label>
+                                    <textarea id="FullAddress" rows="3"
+                                        placeholder="Nama Jalan, No. Rumah, RT/RW, Patokan (Agar kurir mudah menemukan)"
+                                        required></textarea>
+                                    <i class="fas fa-home input-icon textarea-icon"></i>
+                                </div>
+
+                                <!-- Simpan Alamat -->
+                                <div class="save-address-option">
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="saveAddress" checked>
+                                        <span class="checkmark"></span>
+                                        <span>Simpan alamat ini untuk pembelian selanjutnya</span>
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 2. Produk yang Dibeli -->
+                    <div class="checkout-card">
+                        <div class="card-header-checkout">
+                            <h3><span class="step-number">2</span> Produk yang Dibeli</h3>
+                        </div>
+                        <div class="card-body-checkout">
+                            <div class="checkout-products" id="checkoutProducts">
+                                <!-- Products loaded via JS -->
+                            </div>
+
+                            <div class="seller-notes">
+                                <label><i class="fas fa-sticky-note"></i> Catatan untuk Penjual (Opsional)</label>
+                                <textarea id="sellerNotes"
+                                    placeholder="Contoh: Tolong cek ukuran sebelum dikirim, packing rapi ya..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Pilih Pengiriman -->
+                    <div class="checkout-card">
+                        <div class="card-header-checkout">
+                            <h3><span class="step-number">3</span> Pilih Pengiriman</h3>
+                        </div>
+                        <div class="card-body-checkout">
+                            <div class="selection-grid two-columns">
+                                <!-- JNE -->
+                                <label class="selection-card">
+                                    <input type="radio" name="shipping" value="jne-reg" checked>
+                                    <div class="card-content">
+                                        <div class="carrier-logo">
+                                            <i class="fas fa-shipping-fast"></i>
+                                            <span>JNE Regular</span>
+                                        </div>
+                                        <p class="eta">Estimasi 2-3 hari</p>
+                                        <div class="price-tag free">GRATIS</div>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- JNE YES -->
+                                <label class="selection-card">
+                                    <input type="radio" name="shipping" value="jne-yes">
+                                    <div class="card-content">
+                                        <div class="carrier-logo">
+                                            <i class="fas fa-plane-departure"></i>
+                                            <span>JNE YES</span>
+                                        </div>
+                                        <p class="eta">Estimasi 1 hari (Besok Sampai)</p>
+                                        <div class="price-tag">Rp 25.000</div>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- SiCepat -->
+                                <label class="selection-card">
+                                    <input type="radio" name="shipping" value="sicepat">
+                                    <div class="card-content">
+                                        <div class="carrier-logo">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>SiCepat Reg</span>
+                                        </div>
+                                        <p class="eta">Estimasi 2-4 hari</p>
+                                        <div class="price-tag free">GRATIS</div>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- Ambil di Toko -->
+                                <label class="selection-card">
+                                    <input type="radio" name="shipping" value="pickup">
+                                    <div class="card-content">
+                                        <div class="carrier-logo">
+                                            <i class="fas fa-store"></i>
+                                            <span>Ambil di Toko</span>
+                                        </div>
+                                        <p class="eta">Pandurenan, Gebog, Kudus</p>
+                                        <div class="price-tag free">GRATIS</div>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Metode Pembayaran -->
+                    <div class="checkout-card">
+                        <div class="card-header-checkout">
+                            <h3><span class="step-number">4</span> Metode Pembayaran</h3>
+                        </div>
+                        <div class="card-body-checkout">
+                            <div class="payment-group-title">Transfer Bank (Verifikasi Manual)</div>
+                            <div class="selection-grid three-columns">
+                                <!-- BSI -->
+                                <label class="selection-card payment">
+                                    <input type="radio" name="payment" value="bsi" checked>
+                                    <div class="card-content">
+                                        <img src="images/logo bank/logo bank BSI.png?v=3"
+                                            alt="BSI" class="bank-logo">
+                                        <span class="bank-name">Bank Syariah Indonesia</span>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- Mandiri -->
+                                <label class="selection-card payment">
+                                    <input type="radio" name="payment" value="mandiri">
+                                    <div class="card-content">
+                                        <img src="images/logo bank/logo bank Mandiri.jpg?v=3"
+                                            alt="Mandiri" class="bank-logo">
+                                        <span class="bank-name">Bank Mandiri</span>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- BRI -->
+                                <label class="selection-card payment">
+                                    <input type="radio" name="payment" value="bri">
+                                    <div class="card-content">
+                                        <img src="images/logo bank/logo bank BRI.png?v=3"
+                                            alt="BRI" class="bank-logo">
+                                        <span class="bank-name">Bank BRI</span>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+                            </div>
+
+                            <div class="payment-group-title mt-4">E-Wallet & QRIS</div>
+                            <div class="selection-grid three-columns">
+                                <!-- QRIS / GoPay -->
+                                <label class="selection-card payment">
+                                    <input type="radio" name="payment" value="qris">
+                                    <div class="card-content">
+                                        <img src="images/logo bank/logo QRIS.png?v=3"
+                                            alt="QRIS" class="bank-logo">
+                                        <span class="bank-name">Scan QRIS / GoPay</span>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- Dana -->
+                                <label class="selection-card payment">
+                                    <input type="radio" name="payment" value="dana">
+                                    <div class="card-content">
+                                        <img src="images/logo bank/logo dana.png?v=3" alt="DANA" class="bank-logo">
+                                        <span class="bank-name">DANA</span>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+
+                                <!-- ShopeePay -->
+                                <label class="selection-card payment">
+                                    <input type="radio" name="payment" value="shopeepay">
+                                    <div class="card-content">
+                                        <img src="images/logo bank/logo spay.png?v=3"
+                                            alt="ShopeePay" class="bank-logo">
+                                        <span class="bank-name">ShopeePay</span>
+                                    </div>
+                                    <div class="check-indicator"><i class="fas fa-check-circle"></i></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Column -->
+                <div class="checkout-summary-column">
+                    <div class="checkout-summary-card sticky">
+                        <h3>Ringkasan Pembayaran</h3>
+
+                        <div class="summary-row">
+                            <span>Subtotal Produk (<span id="itemCount">0</span> item)</span>
+                            <span id="subtotalPrice">Rp 0</span>
+                        </div>
+
+                        <div class="summary-row discount">
+                            <span>Diskon Produk</span>
+                            <span id="discountPrice">-Rp 0</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Ongkos Kirim</span>
+                            <span id="shippingPrice" class="free-shipping">Gratis</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Biaya Layanan</span>
+                            <span id="servicePrice">Rp 5.000</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row total">
+                            <span>Total Pembayaran</span>
+                            <span id="totalPayment">Rp 0</span>
+                        </div>
+
+                        <div class="terms-check">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="agreeTerms">
+                                <span class="checkmark"></span>
+                                <span>Saya telah membaca dan menyetujui <a href="#">Syarat & Ketentuan</a></span>
+                            </label>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <a href="cart.html" class="btn btn-outline">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </a>
+                            <button class="btn btn-primary" id="placeOrderBtn" disabled>
+                                Buat Pesanan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="toast-icon fas fa-check-circle"></i>
+        <span id="toastMessage">Pesan berhasil!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js?v=9"></script>
+    <script src="js/checkout-page.js?v=2"></script>
+</body>
+
+</html>

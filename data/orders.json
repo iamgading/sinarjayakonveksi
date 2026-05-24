@@ -1,0 +1,172 @@
+[
+  {
+    "orderNumber": "SJ-20260204-8633",
+    "items": [
+      {
+        "id": 12,
+        "name": "Pashmina Ceruty Babydoll",
+        "price": 35000,
+        "image": "pashmina.jpg",
+        "size": "175x75 cm",
+        "color": "hitam",
+        "qty": 1
+      }
+    ],
+    "address": {
+      "name": "Bagaskara",
+      "phone": "082245091996",
+      "province": "Jawa Tengah",
+      "city": "Pati",
+      "district": "Kecamatan Margorejo",
+      "postal": "59163",
+      "address": "Jl. Banyurip"
+    },
+    "shipping": {
+      "method": "jne-reg",
+      "cost": 0
+    },
+    "payment": "bsi",
+    "subtotal": 35000,
+    "serviceFee": 5000,
+    "total": 40000,
+    "notes": "",
+    "status": "pending",
+    "createdAt": "2026-02-04T05:54:50.941Z"
+  },
+  {
+    "orderNumber": "SJ-20260204-7348",
+    "items": [
+      {
+        "id": 12,
+        "name": "Pashmina Ceruty Babydoll",
+        "price": 35000,
+        "image": "pashmina.jpg",
+        "size": "175x75 cm",
+        "color": "hitam",
+        "qty": 1
+      }
+    ],
+    "address": {
+      "name": "Bagaskara",
+      "phone": "082245091996",
+      "province": "Jawa Tengah",
+      "city": "Pati",
+      "district": "Kecamatan Margorejo",
+      "postal": "59163",
+      "address": "Jl. Banyurip km2"
+    },
+    "shipping": {
+      "method": "jne-reg",
+      "cost": 0
+    },
+    "payment": "bsi",
+    "subtotal": 35000,
+    "serviceFee": 5000,
+    "total": 40000,
+    "notes": "",
+    "status": "pending",
+    "createdAt": "2026-02-04T05:55:04.087Z"
+  },
+  {
+    "orderNumber": "SJ-20260204-6660",
+    "items": [
+      {
+        "id": 12,
+        "name": "Pashmina Ceruty Babydoll",
+        "price": 35000,
+        "image": "pashmina.jpg",
+        "size": "175x75 cm",
+        "color": "hitam",
+        "qty": 1
+      }
+    ],
+    "address": {
+      "name": "Bagaskara",
+      "phone": "082245091996",
+      "province": "Jawa Tengah",
+      "city": "Pati",
+      "district": "Kecamatan Margorejo",
+      "postal": "59163",
+      "address": "Jl. Banyurip km2"
+    },
+    "shipping": {
+      "method": "jne-reg",
+      "cost": 0
+    },
+    "payment": "bsi",
+    "subtotal": 35000,
+    "serviceFee": 5000,
+    "total": 40000,
+    "notes": "",
+    "status": "pending",
+    "createdAt": "2026-02-04T05:57:29.191Z"
+  },
+  {
+    "orderNumber": "SJ-20260204-8409",
+    "items": [
+      {
+        "id": 12,
+        "name": "Pashmina Ceruty Babydoll",
+        "price": 35000,
+        "image": "pashmina.jpg",
+        "size": "175x75 cm",
+        "color": "hitam",
+        "qty": 1
+      }
+    ],
+    "address": {
+      "name": "Bagaskara",
+      "phone": "082245091996",
+      "province": "Jawa Tengah",
+      "city": "Pati",
+      "district": "Kecamatan Margorejo",
+      "postal": "59163",
+      "address": "Jl. Banyurip km2"
+    },
+    "shipping": {
+      "method": "jne-reg",
+      "cost": 0
+    },
+    "payment": "bsi",
+    "subtotal": 35000,
+    "serviceFee": 5000,
+    "total": 40000,
+    "notes": "",
+    "status": "pending",
+    "createdAt": "2026-02-04T05:59:17.670Z"
+  },
+  {
+    "orderNumber": "SJ-20260204-2817",
+    "items": [
+      {
+        "id": 12,
+        "name": "Pashmina Ceruty Babydoll",
+        "price": 35000,
+        "image": "pashmina.jpg",
+        "size": "175x75 cm",
+        "color": "hitam",
+        "qty": 1
+      }
+    ],
+    "address": {
+      "name": "Bagaskara",
+      "phone": "082245091996",
+      "province": "Jawa Tengah",
+      "city": "Pati",
+      "district": "Kecamatan Margorejo",
+      "postal": "59163",
+      "address": "Jl. Banyurip km2"
+    },
+    "shipping": {
+      "method": "jne-reg",
+      "cost": 0
+    },
+    "payment": "bsi",
+    "subtotal": 35000,
+    "serviceFee": 5000,
+    "total": 40000,
+    "notes": "",
+    "status": "pending",
+    "createdAt": "2026-02-04T06:03:08.368Z"
+  }
+]
